@@ -1,0 +1,76 @@
+/* === GLOBAL DARK MODE === */
+body {
+    background-color: #111 !important;
+    color: #eee !important;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* === NAVBAR === */
+.navbar {
+    background-color: #1a1a1a !important;
+    border-bottom: 1px solid #333 !important;
+}
+
+/* === CARD GENERAL === */
+.card, .job-card, .feature-box, .detail-card, .job-preview-card {
+    background: #181818 !important;
+    border: 1px solid #2a2a2a !important;
+    border-radius: 15px !important;
+    color: #ddd !important;
+}
+
+.card:hover, .job-card:hover, .feature-box:hover, .job-preview-card:hover {
+    background: #1f1f1f !important;
+    transform: translateY(-4px);
+    transition: 0.25s;
+}
+
+/* === BUTTONS === */
+.btn-primary {
+    background-color: #006eff !important;
+    border: none !important;
+    border-radius: 10px !important;
+}
+
+.btn-primary:hover {
+    background-color: #0055cc !important;
+}
+
+.btn-outline-light {
+    border-radius: 10px !important;
+}
+
+/* === INPUT DARK MODE === */
+.form-control {
+    background: #222 !important;
+    border: 1px solid #333 !important;
+    color: #eee !important;
+}
+
+.form-control:focus {
+    background: #222 !important;
+    color: #fff !important;
+    border-color: #4a90e2 !important;
+    box-shadow: 0 0 5px #4a90e2 !important;
+}
+
+/* === FOOTER === */
+footer {
+    color: #aaa !important;
+    font-size: 14px;
+    border-top: 1px solid #222;
+}
+
+/* === SEARCH BOX === */
+.search-box {
+    border-radius: 15px !important;
+    background: #1b1b1b !important;
+    border: 1px solid #333 !important;
+    padding: 15px !important;
+}
+.filter-btn.active {
+    background: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+}
+

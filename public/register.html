@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Job Portal</title>
+
+    <!-- BOOTSTRAP 4.3.1 -->
+    <link rel="stylesheet" 
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <link href="assets/css/custom.css" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column justify-content-between" style="min-height:100vh;">
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height:80vh;">
+    <div class="col-md-6">
+        <div class="card shadow p-4 rounded">
+            <h2 class="text-center mb-3">Registrasi Akun</h2>
+            <p class="text-center text-muted">Silakan isi data Anda</p>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="font-weight-bold">Nama Lengkap</label>
+                    <input type="text" class="form-control" id="nama" placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">NPM</label>
+                    <input type="text" class="form-control" id="npmReg" placeholder="Masukkan NPM">
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Masukkan email">
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Password</label>
+                    <input type="password" class="form-control" id="passReg" placeholder="Masukkan password">
+                </div>
+
+                <button class="btn btn-success btn-block mt-3" type="submit">Daftar</button>
+                <a href="login.html" class="btn btn-outline-primary btn-block mt-3">Kembali ke Login</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center p-3 footer">
+    © Copyright by 23552011320 Mochamad Arya Febryan TIF-RP 23 CNS A
+</footer>
+
+<!-- JS -->
+<script src="assets/js/app.js"></script>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

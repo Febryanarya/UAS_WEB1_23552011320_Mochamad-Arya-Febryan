@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Apply Job - JobPortal</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" 
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <style>
+        body {
+            background: #0f0f0f;
+            color: #eee;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .apply-card {
+            background: #181818;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #2a2a2a;
+            max-width: 680px;
+            margin: auto;
+            margin-top: 60px;
+            box-shadow: 0px 0px 30px rgba(0,0,0,0.35);
+        }
+
+        .apply-card h3 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .btn-submit, .btn-back {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+
+        .btn-back {
+            background: #444;
+            color: #eee;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover {
+            background: #555;
+        }
+
+        .success-box {
+            display: none;
+            background: #0e411a;
+            color: #9cffb0;
+            border: 1px solid #1a602b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* Toast Notification */
+        #toastBox {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0e411a;
+            color: #b8ffcb;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid #1f6d3b;
+            display: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark" style="background:#1a1a1a;">
+    <a class="navbar-brand font-weight-bold" href="profil.html">JobPortal</a>
+</nav>
+
+
+<div class="apply-card">
+    <h3>Form Lamaran Kerja</h3>
+    <p class="text-muted">Isi data di bawah ini untuk melamar pekerjaan.</p>
+
+    <form id="applyForm">
+
+        <!-- Posisi yang Dilamar -->
+        <div class="form-group">
+            <label>Posisi yang Dilamar</label>
+            <input type="text" id="jobPosition" class="form-control" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="namaApply" class="form-control" placeholder="Masukkan nama lengkap">
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="emailApply" class="form-control" placeholder="Masukkan email aktif">
+        </div>
+
+        <div class="form-group">
+            <label>No. HP</label>
+            <input type="number" id="hpApply" class="form-control" placeholder="Masukkan nomor HP">
+        </div>
+
+        <div class="form-group">
+            <label>Unggah CV (PDF)</label>
+            <input type="file" id="cvApply" class="form-control" accept="application/pdf">
+        </div>
+
+        <div class="form-group">
+            <label>Alasan Melamar</label>
+            <textarea id="alasanApply" class="form-control" rows="4" 
+                      placeholder="Tuliskan alasan Anda melamar di posisi ini"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit">Kirim Lamaran</button>
+
+        <!-- Tombol Kembali -->
+        <a id="btnBack" href="profil.html" class="btn btn-back">← Kembali</a>
+
+        <div id="successMsg" class="success-box">
+            ✔ Lamaran berhasil dikirim! Anda akan diarahkan ke halaman Lamaran Saya.
+        </div>
+    </form>
+</div>
+
+
+<!-- Toast Notification -->
+<div id="toastBox">✔ Lamaran Berhasil Dikirim</div>
+
+<footer class="text-center p-3 mt-5">
+    © Copyright by 23552011320 Mochamad Arya Febryan TIF-RP 23 CNS A
+</footer>
+
+
+<script>
+// ======================================================
+// AUTO ISI POSISI dari URL: apply.html?posisi=Frontend Developer
+// ======================================================
+const urlParams = new URLSearchParams(window.location.search);
+const posisi = urlParams.get("posisi");
+const idDetail = urlParams.get("id");
+
+if (posisi) {
+    document.getElementById("jobPosition").value = posisi;
+}
+
+
+// ======================================================
+// TOMBOL KEMBALI
+// ======================================================
+let btnBack = document.getElementById("btnBack");
+
+// Jika apply.html dipanggil dari detail.html?id=XX
+if (idDetail) {
+    btnBack.href = `detail.html?id=${idDetail}`;
+} 
+// Jika apply.html hanya punya posisi → balik ke profil
+else if (posisi) {
+    btnBack.href = "profil.html";
+}
+
+
+// ======================================================
+// VALIDASI & SIMPAN RIWAYAT LAMARAN
+// ======================================================
+document.getElementById("applyForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let nama = document.getElementById("namaApply").value.trim();
+    let email = document.getElementById("emailApply").value.trim();
+    let hp = document.getElementById("hpApply").value.trim();
+    let cv = document.getElementById("cvApply").value;
+    let alasan = document.getElementById("alasanApply").value.trim();
+
+    if(nama === "" || email === "" || hp === "" || cv === "" || alasan === ""){
+        alert("Semua data wajib diisi!");
+        return;
+    }
+
+    document.getElementById("successMsg").style.display = "block";
+
+    let toast = document.getElementById("toastBox");
+    toast.style.display = "block";
+    setTimeout(() => { toast.style.display = "none"; }, 2500);
+
+    let lamaranBaru = {
+        posisi: posisi,
+        nama: nama,
+        email: email,
+        hp: hp,
+        tanggal: new Date().toLocaleString("id-ID"),
+        status: "Dikirim"
+    };
+
+    let riwayat = JSON.parse(localStorage.getItem("lamaranSaya")) || [];
+    riwayat.push(lamaranBaru);
+    localStorage.setItem("lamaranSaya", JSON.stringify(riwayat));
+
+    document.getElementById("applyForm").reset();
+
+    setTimeout(() => {
+        window.location.href = "lamaran-saya.html";
+    }, 2000);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Utama - Job Portal</title>
+
+    <!-- Bootstrap 4.3.1 -->
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <style>
+        body {
+            background-color: #111;
+            color: #eee;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .navbar {
+            background-color: #1a1a1a;
+            border-bottom: 1px solid #333;
+        }
+        .job-card {
+            background: #181818;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #252525;
+            transition: 0.2s;
+        }
+        .job-card:hover {
+            transform: translateY(-4px);
+            background: #1f1f1f;
+        }
+        .search-box {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            padding: 14px;
+            border-radius: 12px;
+            color: #fff;
+        }
+        .menu-btn {
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <a class="navbar-brand font-weight-bold" href="#">JobPortal</a>
+
+    <div class="ml-auto">
+        <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- JUDUL -->
+    <h2 class="font-weight-bold">Menu Utama</h2>
+    <p class="text-muted mb-4">Selamat datang, silakan akses fitur Anda.</p>
+
+    <!-- HANYA 1 FITUR UTAMA -->
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <a href="lamaran-saya.html" class="btn btn-info btn-block menu-btn">
+                Lamaran Saya
+            </a>
+        </div>
+    </div>
+
+    <hr style="border-color:#333;">
+
+    <!-- SEARCH LOWONGAN -->
+    <div class="search-box shadow-sm mb-4">
+        <input type="text" id="search" class="form-control form-control-lg"
+               placeholder="Cari lowongan... (ex: Frontend, UI/UX, Remote)">
+    </div>
+
+    <!-- LIST LOWONGAN -->
+    <h4 class="mb-3">Lowongan Tersedia</h4>
+
+    <div class="row" id="jobList">
+
+        <div class="col-md-4 mb-4">
+            <div class="job-card shadow-sm">
+                <h4>Frontend Developer</h4>
+                <p class="text-muted">PT Web Maju</p>
+                <p>Membangun UI modern menggunakan HTML, CSS, JavaScript.</p>
+                <a href="detail.html?id=1" class="btn btn-primary btn-block mt-3">Lihat Detail</a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="job-card shadow-sm">
+                <h4>UI/UX Designer</h4>
+                <p class="text-muted">PT Kreatif Nusantara</p>
+                <p>Membuat desain profesional dan nyaman untuk pengguna.</p>
+                <a href="detail.html?id=2" class="btn btn-primary btn-block mt-3">Lihat Detail</a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="job-card shadow-sm">
+                <h4>Backend Engineer</h4>
+                <p class="text-muted">PT Digital Solusi</p>
+                <p>Membangun logic backend, API, dan database.</p>
+                <a href="detail.html?id=3" class="btn btn-primary btn-block mt-3">Lihat Detail</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center p-3 mt-4">
+    © Copyright by 23552011320 Mochamad Arya Febryan TIF-RP 23 CNS A
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+<script>
+function logout(){
+    sessionStorage.removeItem("logged");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Utama - Job Portal</title>
+
+    <!-- Bootstrap 4.3.1 -->
+    <link rel="stylesheet" 
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #111;
+            color: #eee;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar {
+            background:#1a1a1a;
+            border-bottom:1px solid #333;
+        }
+
+        .search-box {
+            background:#1c1c1c;
+            border:1px solid #333;
+            padding:15px;
+            border-radius:12px;
+        }
+
+        .job-card {
+            background:#181818;
+            border-radius:15px;
+            padding:20px;
+            border:1px solid #252525;
+            transition:.2s;
+            min-height:230px;
+        }
+        .job-card:hover {
+            transform:translateY(-4px);
+            background:#1f1f1f;
+        }
+
+        .filter-btn {
+            background:#222;
+            color:#eee;
+            border:1px solid #333;
+            border-radius:20px;
+            padding:5px 15px;
+            margin-right:8px;
+            transition:0.2s;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background:#0d6efd;
+            border-color:#0d6efd;
+        }
+
+        @media(max-width:767px){
+            .job-card { min-height:260px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark">
+    <a class="navbar-brand font-weight-bold">JobPortal</a>
+
+    <div class="ml-auto">
+        <a href="lamaran-saya.html" class="btn btn-warning btn-sm mr-2">Lamaran Saya</a>
+        <a href="login.html" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- SEARCH -->
+    <div class="search-box mb-4 shadow-sm">
+        <input type="text" id="search" class="form-control form-control-lg" 
+               placeholder="Cari lowongan... (ex: Frontend, Magang, Remote)">
+    </div>
+
+    <!-- FILTER -->
+    <div class="mb-4" id="filterGroup">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="it">IT</button>
+        <button class="filter-btn" data-filter="magang">Magang</button>
+        <button class="filter-btn" data-filter="remote">Remote</button>
+    </div>
+
+    <!-- LIST LOWONGAN -->
+    <div class="row" id="jobList">
+
+        <!-- IT -->
+        <div class="col-md-4 mb-4 job-item" data-category="it">
+            <div class="job-card shadow-sm">
+                <h4>Frontend Developer</h4>
+                <p class="text-muted">PT Web Maju</p>
+                <p>Dicari developer menguasai HTML, CSS, JS.</p>
+                <a href="detail.html?id=1&from=menu" class="btn btn-primary btn-block mt-3">Lihat Detail</a>
+            </div>
+        </div>
+
+        <!-- Magang -->
+        <div class="col-md-4 mb-4 job-item" data-category="magang">
+            <div class="job-card shadow-sm">
+                <h4>UI/UX Designer (Magang)</h4>
+                <p class="text-muted">PT Kreatif Nusantara</p>
+                <p>Desain modern dan ramah pengguna.</p>
+                <a href="detail.html?id=2&from=menu" class="btn btn-primary btn-block mt-3">Lihat Detail</a>
+            </div>
+        </div>
+
+        <!-- Remote -->
+        <div class="col-md-4 mb-4 job-item" data-category="remote">
+            <div class="job-card shadow-sm">
+                <h4>Backend Engineer (Remote)</h4>
+                <p class="text-muted">PT Digital Solusi</p>
+                <p>PHP, MySQL, REST API.</p>
+                <a href="detail.html?id=3&from=menu" class="btn btn-primary btn-block mt-3">Lihat Detail</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer class="text-center p-3 mt-4">
+    © 23552011320 — Mochamad Arya Febryan TIF-RP 23 CNS A
+</footer>
+
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

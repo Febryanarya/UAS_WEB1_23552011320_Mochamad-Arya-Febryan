@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Lamaran Saya - JobPortal</title>
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <!-- AOS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+
+    <style>
+        body {
+            background: #0e0e0e;
+            color: #eee;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card-lamaran {
+            background: #181818;
+            border: 1px solid #252525;
+            padding: 20px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+        .card-lamaran:hover {
+            background: #222;
+            transform: translateY(-4px);
+        }
+
+        .status-box {
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .status-dikirim {
+            background: #004d1f;
+            color: #7cffb3;
+        }
+
+        .status-proses {
+            background: #003a66;
+            color: #8fd1ff;
+        }
+
+        .status-diterima {
+            background: #145200;
+            color: #a6ff9e;
+        }
+
+        .status-ditolak {
+            background: #5a0000;
+            color: #ff9e9e;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark" style="background:#1a1a1a;">
+    <a class="navbar-brand font-weight-bold" href="menu.html">JobPortal</a>
+    <a href="menu.html" class="btn btn-outline-light btn-sm">Kembali</a>
+</nav>
+
+<div class="container mt-5">
+
+    <!-- TITLE -->
+    <h2 class="mb-3 font-weight-bold" data-aos="fade-right">Lamaran Saya</h2>
+    <p class="text-muted" data-aos="fade-right">Semua riwayat lamaran yang pernah Anda kirim.</p>
+
+    <!-- SEARCH & FILTER -->
+    <div class="row mb-4" data-aos="fade-up">
+        <div class="col-md-6 mb-2">
+            <input type="text" id="searchInput" class="form-control"
+                   placeholder="Cari berdasarkan nama, posisi, email, tanggal...">
+        </div>
+        <div class="col-md-4 mb-2">
+            <select id="filterStatus" class="form-control">
+                <option value="all">Semua Status</option>
+                <option value="Dikirim">Dikirim</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Diterima">Diterima</option>
+                <option value="Ditolak">Ditolak</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- LIST LAMARAN -->
+    <div id="lamaranList" class="mt-4"></div>
+
+    <!-- DELETE ALL -->
+    <button id="clearAll" class="btn btn-danger mt-4" 
+            style="display:none;" data-aos="fade-up">
+        Hapus Semua Lamaran
+    </button>
+
+    <!-- NO DATA MESSAGE -->
+    <p id="noDataMsg" class="text-center text-muted mt-5" style="display:none;">
+        Anda belum mengirim lamaran apa pun.
+    </p>
+</div>
+
+<footer class="text-center p-3 mt-5">
+    © Copyright by 23552011320 Mochamad Arya Febryan TIF-RP 23 CNS A
+</footer>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({duration: 800});</script>
+
+<script>
+// =============================================
+// LOAD LAMARAN (DENGAN SEARCH + FILTER BARU)
+// =============================================
+function loadLamaran() {
+    let data = JSON.parse(localStorage.getItem("lamaranSaya")) || [];
+
+    let search = document.getElementById("searchInput").value.toLowerCase();
+    let filter = document.getElementById("filterStatus").value;
+
+    const list = document.getElementById("lamaranList");
+    const clearAllBtn = document.getElementById("clearAll");
+    const noDataMsg = document.getElementById("noDataMsg");
+
+    list.innerHTML = "";
+
+    // FILTERING DATA
+    let filteredData = data.filter(item => {
+        let matchSearch =
+            item.posisi.toLowerCase().includes(search) ||
+            item.nama.toLowerCase().includes(search) ||
+            item.email.toLowerCase().includes(search) ||
+            item.tanggal.toLowerCase().includes(search);
+
+        let matchFilter = (filter === "all" || item.status === filter);
+
+        return matchSearch && matchFilter;
+    });
+
+    if (filteredData.length === 0) {
+        noDataMsg.style.display = "block";
+        clearAllBtn.style.display = "none";
+        return;
+    }
+
+    noDataMsg.style.display = "none";
+    clearAllBtn.style.display = "block";
+
+    filteredData.forEach((item, index) => {
+        let statusClass = "status-dikirim";
+        if (item.status === "Diproses") statusClass = "status-proses";
+        if (item.status === "Diterima") statusClass = "status-diterima";
+        if (item.status === "Ditolak") statusClass = "status-ditolak";
+
+        const card = `
+            <div class="card-lamaran mb-3" data-aos="fade-up">
+                <h5 class="font-weight-bold">${item.posisi}</h5>
+
+                <p class="text-muted mb-1">Nama: ${item.nama}</p>
+                <p class="text-muted mb-1">Email: ${item.email}</p>
+                <p class="text-muted mb-1">No HP: ${item.hp}</p>
+
+                <span class="status-box ${statusClass}">
+                    Status: ${item.status}
+                </span>
+
+                <p class="mt-2 small text-secondary">Dikirim pada: ${item.tanggal}</p>
+
+                <button class="btn btn-danger btn-sm btn-delete" onclick="hapusLamaran(${index})">
+                    Hapus
+                </button>
+            </div>
+        `;
+
+        list.innerHTML += card;
+    });
+}
+
+// =============================================
+// HAPUS 1 DATA
+// =============================================
+function hapusLamaran(i) {
+    let data = JSON.parse(localStorage.getItem("lamaranSaya")) || [];
+    data.splice(i, 1);
+    localStorage.setItem("lamaranSaya", JSON.stringify(data));
+    loadLamaran();
+}
+
+// =============================================
+// HAPUS SEMUA DATA
+// =============================================
+document.getElementById("clearAll").addEventListener("click", () => {
+    if (confirm("Yakin ingin menghapus semua lamaran?")) {
+        localStorage.removeItem("lamaranSaya");
+        loadLamaran();
+    }
+});
+
+// =============================================
+// EVENT LISTENER UNTUK SEARCH & FILTER
+// =============================================
+document.getElementById("searchInput").addEventListener("keyup", loadLamaran);
+document.getElementById("filterStatus").addEventListener("change", loadLamaran);
+
+// =============================================
+// LOAD PERTAMA KALI
+// =============================================
+loadLamaran();
+</script>
+
+</body>
+</html>
