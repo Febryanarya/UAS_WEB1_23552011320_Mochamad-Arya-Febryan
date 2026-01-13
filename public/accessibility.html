@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Aksesibilitas - JobPortal</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <style>
+        .accessibility-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .accessibility-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .accessibility-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4361ee, #7209b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .accessibility-subtitle {
+            color: #aaa;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .accessibility-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, #1a1a1a, #161616);
+            border: 1px solid #2d2d2d;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #4361ee;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #4361ee;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-controls {
+            margin-top: 20px;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-label {
+            color: #ddd;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 8px 16px;
+            color: #aaa;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .control-btn:hover,
+        .control-btn.active {
+            background: rgba(67, 97, 238, 0.2);
+            border-color: #4361ee;
+            color: #8ba3ff;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .font-slider {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .font-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4361ee;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .font-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #4361ee;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+
+        .font-size-display {
+            width: 40px;
+            text-align: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .color-scheme-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .color-option {
+            height: 60px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+        }
+
+        .color-option:hover {
+            transform: scale(1.05);
+        }
+
+        .color-option.active {
+            border-color: white;
+            box-shadow: 0 0 0 2px #4361ee;
+        }
+
+        .keyboard-shortcuts {
+            background: rgba(40, 40, 40, 0.5);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+
+        .shortcuts-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .shortcuts-title i {
+            color: #4361ee;
+        }
+
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 8px;
+            border: 1px solid #2d2d2d;
+        }
+
+        .shortcut-action {
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+
+        .shortcut-keys {
+            display: flex;
+            gap: 5px;
+        }
+
+        .key {
+            background: rgba(67, 97, 238, 0.2);
+            border: 1px solid rgba(67, 97, 238, 0.5);
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 0.85rem;
+            color: #8ba3ff;
+            font-family: monospace;
+        }
+
+        .accessibility-tools {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(114, 9, 183, 0.05));
+            border: 1px solid rgba(67, 97, 238, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .tools-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .tools-description {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            text-align: center;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .tool-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid #333;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .tool-item:hover {
+            transform: translateY(-5px);
+            border-color: #4361ee;
+        }
+
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #4361ee;
+            margin: 0 auto 15px;
+        }
+
+        .tool-name {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .tool-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .reset-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #2d2d2d;
+        }
+
+        .reset-btn {
+            background: rgba(239, 71, 111, 0.1);
+            border: 1px solid rgba(239, 71, 111, 0.3);
+            color: #ef476f;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: rgba(239, 71, 111, 0.2);
+            border-color: rgba(239, 71, 111, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .screen-reader-text {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .high-contrast {
+            --bg-primary: #000000;
+            --bg-secondary: #121212;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --border-color: #ffffff;
+        }
+
+        .light-mode {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --text-primary: #000000;
+            --text-secondary: #333333;
+            --border-color: #dddddd;
+        }
+
+        @media (max-width: 768px) {
+            .accessibility-title {
+                font-size: 2.2rem;
+            }
+
+            .accessibility-features {
+                grid-template-columns: 1fr;
+            }
+
+            .shortcuts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .color-scheme-preview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen Reader Only - Skip to Content -->
+    <a href="#main-content" class="screen-reader-text">Skip to main content</a>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-enhanced py-3">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold d-flex align-items-center" href="index.html">
+                <span style="
+                    background: linear-gradient(135deg, #4361ee, #7209b7);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    font-size: 1.5rem;
+                ">
+                    JobPortal
+                </span>
+                <span class="badge-enhanced bg-success ms-2" aria-label="Accessibility features enabled">A11Y</span>
+            </a>
+
+            <div class="navbar-nav ms-auto">
+                <a href="index.html" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-home me-2"></i>Beranda
+                </a>
+                <a href="faq.html" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-question-circle me-2"></i>FAQ
+                </a>
+                <a href="login.html" class="btn btn-primary btn-sm">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content" class="accessibility-container">
+        <div class="accessibility-header">
+            <h1 class="accessibility-title">Aksesibilitas</h1>
+            <p class="accessibility-subtitle">
+                JobPortal berkomitmen untuk menjadi platform yang dapat diakses oleh semua orang, 
+                termasuk penyandang disabilitas. Sesuaikan pengalaman browsing Anda dengan kebutuhan khusus.
+            </p>
+        </div>
+
+        <!-- Accessibility Features -->
+        <div class="accessibility-features">
+            <!-- Text Size -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-text-height"></i>
+                </div>
+                <h3 class="feature-title">Ukuran Teks</h3>
+                <p class="feature-description">
+                    Sesuaikan ukuran teks untuk kenyamanan membaca. Pengaturan ini akan diterapkan di seluruh situs.
+                </p>
+                <div class="feature-controls">
+                    <div class="control-group">
+                        <label class="control-label">Ukuran Font:</label>
+                        <div class="slider-container">
+                            <span class="font-size-display" id="fontSizeDisplay">100%</span>
+                            <input type="range" 
+                                   class="font-slider" 
+                                   id="fontSlider" 
+                                   min="80" 
+                                   max="200" 
+                                   value="100"
+                                   aria-label="Adjust font size">
+                            <button class="control-btn" onclick="resetFontSize()" aria-label="Reset font size to default">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Tinggi Baris:</label>
+                        <div class="control-buttons">
+                            <button class="control-btn" onclick="setLineHeight('normal')" aria-label="Set normal line height">Normal</button>
+                            <button class="control-btn active" onclick="setLineHeight('1.5')" aria-label="Set medium line height">Sedang</button>
+                            <button class="control-btn" onclick="setLineHeight('2')" aria-label="Set high line height">Tinggi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color & Contrast -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <h3 class="feature-title">Warna & Kontras</h3>
+                <p class="feature-description">
+                    Pilih skema warna yang sesuai dengan kebutuhan visual Anda untuk pengalaman browsing yang lebih baik.
+                </p>
+                <div class="feature-controls">
+                    <div class="control-group">
+                        <label class="control-label">Skema Warna:</label>
+                        <div class="color-scheme-preview">
+                            <div class="color-option active" 
+                                 style="background: #0a0a0a;"
+                                 onclick="setColorScheme('dark')"
+                                 aria-label="Dark color scheme"
+                                 role="button"
+                                 tabindex="0">
+                                Gelap
+                            </div>
+                            <div class="color-option" 
+                                 style="background: #ffffff; color: #000000;"
+                                 onclick="setColorScheme('light')"
+                                 aria-label="Light color scheme"
+                                 role="button"
+                                 tabindex="0">
+                                Terang
+                            </div>
+                            <div class="color-option" 
+                                 style="background: #000000;"
+                                 onclick="setColorScheme('high-contrast')"
+                                 aria-label="High contrast color scheme"
+                                 role="button"
+                                 tabindex="0">
+                                Kontras Tinggi
+                            </div>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Kontras Teks:</label>
+                        <div class="control-buttons">
+                            <button class="control-btn active" onclick="setTextContrast('normal')" aria-label="Normal text contrast">Normal</button>
+                            <button class="control-btn" onclick="setTextContrast('high')" aria-label="High text contrast">Tinggi</button>
+                            <button class="control-btn" onclick="setTextContrast('maximum')" aria-label="Maximum text contrast">Maksimum</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Assistance -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3 class="feature-title">Bantuan Membaca</h3>
+                <p class="feature-description">
+                    Fitur untuk membantu pengguna dengan kesulitan membaca atau gangguan penglihatan.
+                </p>
+                <div class="feature-controls">
+                    <div class="control-group">
+                        <label class="control-label">Mode Membaca:</label>
+                        <div class="control-buttons">
+                            <button class="control-btn" onclick="toggleReadingMask()" id="readingMaskBtn" aria-label="Toggle reading mask">
+                                <i class="fas fa-highlighter"></i> Mask Baca
+                            </button>
+                            <button class="control-btn" onclick="toggleTextToSpeech()" id="ttsBtn" aria-label="Toggle text to speech">
+                                <i class="fas fa-volume-up"></i> Bicara
+                            </button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Font Spesial:</label>
+                        <div class="control-buttons">
+                            <button class="control-btn" onclick="setFontFamily('default')" aria-label="Set default font">Default</button>
+                            <button class="control-btn" onclick="setFontFamily('dyslexic')" aria-label="Set dyslexic-friendly font">Dyslexic</button>
+                            <button class="control-btn" onclick="setFontFamily('simple')" aria-label="Set simple font">Sederhana</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation & Interaction -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mouse-pointer"></i>
+                </div>
+                <h3 class="feature-title">Navigasi & Interaksi</h3>
+                <p class="feature-description">
+                    Sesuaikan cara Anda berinteraksi dengan situs untuk pengalaman yang lebih mudah diakses.
+                </p>
+                <div class="feature-controls">
+                    <div class="control-group">
+                        <label class="control-label">Ukuran Kursor:</label>
+                        <div class="control-buttons">
+                            <button class="control-btn active" onclick="setCursorSize('normal')" aria-label="Normal cursor size">Normal</button>
+                            <button class="control-btn" onclick="setCursorSize('large')" aria-label="Large cursor size">Besar</button>
+                            <button class="control-btn" onclick="setCursorSize('xlarge')" aria-label="Extra large cursor size">Sangat Besar</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Focus Highlight:</label>
+                        <div class="control-buttons">
+                            <button class="control-btn active" onclick="setFocusHighlight('normal')" aria-label="Normal focus highlight">Normal</button>
+                            <button class="control-btn" onclick="setFocusHighlight('high')" aria-label="High focus highlight">Tinggi</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="animationsToggle" onchange="toggleAnimations()">
+                            <label class="form-check-label text-muted" for="animationsToggle">
+                                Nonaktifkan animasi
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="keyboard-shortcuts">
+            <h2 class="shortcuts-title">
+                <i class="fas fa-keyboard"></i>
+                Pintasan Keyboard
+            </h2>
+            <div class="shortcuts-grid">
+                <div class="shortcut-item">
+                    <span class="shortcut-action">Fokus ke pencarian</span>
+                    <div class="shortcut-keys">
+                        <kbd class="key">/</kbd>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-action">Skip to main content</span>
+                    <div class="shortcut-keys">
+                        <kbd class="key">Tab</kbd>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-action">Buka menu navigasi</span>
+                    <div class="shortcut-keys">
+                        <kbd class="key">M</kbd>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-action">Aktifkan/deaktifkan TTS</span>
+                    <div class="shortcut-keys">
+                        <kbd class="key">Ctrl</kbd>
+                        <kbd class="key">+</kbd>
+                        <kbd class="key">S</kbd>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-action">Ubah ukuran teks +</span>
+                    <div class="shortcut-keys">
+                        <kbd class="key">Ctrl</kbd>
+                        <kbd class="key">+</kbd>
+                        <kbd class="key">+</kbd>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-action">Ubah ukuran teks -</span>
+                    <div class="shortcut-keys">
+                        <kbd class="key">Ctrl</kbd>
+                        <kbd class="key">+</kbd>
+                        <kbd class="key">-</kbd>
+                    </div>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-action">Reset semua pengaturan</span>
+                    <div class="shortcut-keys">
+                        <kbd class="key">Ctrl</kbd>
+                        <kbd class="key">+</kbd>
+                        <kbd class="key">R</kbd>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accessibility Tools -->
+        <div class="accessibility-tools">
+            <h2 class="tools-title">Alat Bantu Aksesibilitas</h2>
+            <p class="tools-description">
+                Fitur-fitur tambahan untuk membantu pengguna dengan berbagai kebutuhan khusus
+            </p>
+            
+            <div class="tools-grid">
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <h4 class="tool-name">Text-to-Speech</h4>
+                    <p class="tool-desc">Dengarkan konten teks dibacakan dengan suara</p>
+                </div>
+                
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h4 class="tool-name">Deskripsi Gambar</h4>
+                    <p class="tool-desc">Deskripsi alt-text untuk semua gambar</p>
+                </div>
+                
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-closed-captioning"></i>
+                    </div>
+                    <h4 class="tool-name">Keterangan Video</h4>
+                    <p class="tool-desc">Subtitel untuk semua konten video</p>
+                </div>
+                
+                <div class="tool-item">
+                    <div class="tool-icon">
+                        <i class="fas fa-hand-pointer"></i>
+                    </div>
+                    <h4 class="tool-name">Navigasi Suara</h4>
+                    <p class="tool-desc">Kontrol situs dengan perintah suara</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="btn btn-primary" onclick="showToolsHelp()">
+                    <i class="fas fa-info-circle me-2"></i>Pelajari Cara Menggunakan
+                </button>
+            </div>
+        </div>
+
+        <!-- Reset Section -->
+        <div class="reset-section">
+            <button class="reset-btn" onclick="resetAllSettings()">
+                <i class="fas fa-redo me-2"></i>Reset Semua Pengaturan ke Default
+            </button>
+            <p class="text-muted mt-3 small">
+                Pengaturan akan disimpan di browser Anda dan diterapkan pada kunjungan berikutnya.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-enhanced py-5">
+        <div class="container">
+            <div class="text-center">
+                <p class="text-muted mb-0">
+                    © 2026 JobPortal — 23552011320 Mochamad Arya Febryan TIF-RP 23 CNS A
+                </p>
+                <p class="text-muted small mt-2">
+                    <a href="faq.html" class="text-muted me-3">FAQ</a> | 
+                    <a href="privacy.html" class="text-muted me-3">Privasi</a> | 
+                    <a href="terms.html" class="text-muted">Syarat & Ketentuan</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- App JS -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved settings
+            loadAccessibilitySettings();
+
+            // Font Size Slider
+            const fontSlider = document.getElementById('fontSlider');
+            const fontSizeDisplay = document.getElementById('fontSizeDisplay');
+
+            fontSlider.addEventListener('input', function() {
+                const size = this.value;
+                fontSizeDisplay.textContent = size + '%';
+                document.documentElement.style.fontSize = size + '%';
+                saveSetting('fontSize', size);
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Focus search on '/'
+                if (e.key === '/' && !e.target.matches('input, textarea')) {
+                    e.preventDefault();
+                    const searchInput = document.querySelector('input[type="search"], #faqSearch');
+                    if (searchInput) searchInput.focus();
+                }
+
+                // Font size increase
+                if ((e.ctrlKey || e.metaKey) && e.key === '+') {
+                    e.preventDefault();
+                    increaseFontSize();
+                }
+
+                // Font size decrease
+                if ((e.ctrlKey || e.metaKey) && e.key === '-') {
+                    e.preventDefault();
+                    decreaseFontSize();
+                }
+
+                // Reset all settings
+                if ((e.ctrlKey || e.metaKey) && e.key === 'r') {
+                    e.preventDefault();
+                    if (confirm('Reset semua pengaturan aksesibilitas?')) {
+                        resetAllSettings();
+                    }
+                }
+
+                // Toggle TTS
+                if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                    e.preventDefault();
+                    toggleTextToSpeech();
+                }
+            });
+
+            // Initialize features
+            initializeAccessibilityFeatures();
+        });
+
+        // Accessibility Functions
+        function loadAccessibilitySettings() {
+            const settings = JSON.parse(localStorage.getItem('accessibilitySettings') || '{}');
+            
+            if (settings.fontSize) {
+                document.documentElement.style.fontSize = settings.fontSize + '%';
+                document.getElementById('fontSlider').value = settings.fontSize;
+                document.getElementById('fontSizeDisplay').textContent = settings.fontSize + '%';
+            }
+
+            if (settings.lineHeight) {
+                document.body.style.lineHeight = settings.lineHeight;
+                updateButtonState('lineHeight', settings.lineHeight);
+            }
+
+            if (settings.colorScheme) {
+                setColorScheme(settings.colorScheme, false);
+                updateColorSchemeButtons(settings.colorScheme);
+            }
+
+            if (settings.textContrast) {
+                setTextContrast(settings.textContrast, false);
+            }
+
+            if (settings.fontFamily) {
+                setFontFamily(settings.fontFamily, false);
+            }
+
+            if (settings.cursorSize) {
+                setCursorSize(settings.cursorSize, false);
+            }
+
+            if (settings.focusHighlight) {
+                setFocusHighlight(settings.focusHighlight, false);
+            }
+
+            if (settings.animationsDisabled) {
+                document.getElementById('animationsToggle').checked = true;
+                toggleAnimations(false);
+            }
+        }
+
+        function saveSetting(key, value) {
+            const settings = JSON.parse(localStorage.getItem('accessibilitySettings') || '{}');
+            settings[key] = value;
+            localStorage.setItem('accessibilitySettings', JSON.stringify(settings));
+        }
+
+        // Font Size Functions
+        window.resetFontSize = function() {
+            document.documentElement.style.fontSize = '100%';
+            document.getElementById('fontSlider').value = 100;
+            document.getElementById('fontSizeDisplay').textContent = '100%';
+            saveSetting('fontSize', 100);
+        };
+
+        function increaseFontSize() {
+            const slider = document.getElementById('fontSlider');
+            let value = parseInt(slider.value);
+            if (value < 200) {
+                value += 10;
+                slider.value = value;
+                slider.dispatchEvent(new Event('input'));
+            }
+        }
+
+        function decreaseFontSize() {
+            const slider = document.getElementById('fontSlider');
+            let value = parseInt(slider.value);
+            if (value > 80) {
+                value -= 10;
+                slider.value = value;
+                slider.dispatchEvent(new Event('input'));
+            }
+        }
+
+        // Line Height Functions
+        window.setLineHeight = function(height, save = true) {
+            document.body.style.lineHeight = height;
+            updateButtonState('lineHeight', height);
+            if (save) saveSetting('lineHeight', height);
+        };
+
+        // Color Scheme Functions
+        window.setColorScheme = function(scheme, save = true) {
+            // Remove existing color scheme classes
+            document.documentElement.classList.remove('high-contrast', 'light-mode');
+            
+            // Apply new scheme
+            if (scheme === 'high-contrast') {
+                document.documentElement.classList.add('high-contrast');
+            } else if (scheme === 'light') {
+                document.documentElement.classList.add('light-mode');
+            }
+            
+            // Update active button
+            updateColorSchemeButtons(scheme);
+            
+            if (save) saveSetting('colorScheme', scheme);
+        };
+
+        function updateColorSchemeButtons(scheme) {
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            const activeBtn = Array.from(document.querySelectorAll('.color-option')).find(btn => {
+                return (scheme === 'dark' && btn.textContent.includes('Gelap')) ||
+                       (scheme === 'light' && btn.textContent.includes('Terang')) ||
+                       (scheme === 'high-contrast' && btn.textContent.includes('Kontras'));
+            });
+            
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        // Text Contrast Functions
+        window.setTextContrast = function(contrast, save = true) {
+            document.documentElement.style.setProperty('--text-primary-contrast', 
+                contrast === 'high' ? '#000000' : 
+                contrast === 'maximum' ? '#000000' : '');
+            
+            updateButtonState('textContrast', contrast);
+            if (save) saveSetting('textContrast', contrast);
+        };
+
+        // Reading Assistance Functions
+        window.toggleReadingMask = function() {
+            const btn = document.getElementById('readingMaskBtn');
+            const isActive = btn.classList.contains('active');
+            
+            if (isActive) {
+                btn.classList.remove('active');
+                document.body.classList.remove('reading-mask');
+            } else {
+                btn.classList.add('active');
+                document.body.classList.add('reading-mask');
+                
+                // Add reading mask styles
+                if (!document.querySelector('#readingMaskStyles')) {
+                    const style = document.createElement('style');
+                    style.id = 'readingMaskStyles';
+                    style.textContent = `
+                        .reading-mask {
+                            position: relative;
+                        }
+                        
+                        .reading-mask::after {
+                            content: '';
+                            position: fixed;
+                            top: 0;
+                            left: 0;
+                            right: 0;
+                            bottom: 0;
+                            background: linear-gradient(
+                                to bottom,
+                                transparent 0%,
+                                rgba(0,0,0,0.8) 10%,
+                                rgba(0,0,0,0.8) 90%,
+                                transparent 100%
+                            );
+                            pointer-events: none;
+                            z-index: 9998;
+                        }
+                        
+                        .reading-mask-line {
+                            position: fixed;
+                            left: 0;
+                            right: 0;
+                            height: 2px;
+                            background: #4361ee;
+                            pointer-events: none;
+                            z-index: 9999;
+                            transition: top 0.1s ease;
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    // Add reading line
+                    const line = document.createElement('div');
+                    line.className = 'reading-mask-line';
+                    document.body.appendChild(line);
+                    
+                    // Move line with cursor
+                    document.addEventListener('mousemove', function(e) {
+                        line.style.top = (e.clientY - 10) + 'px';
+                    });
+                }
+            }
+            
+            saveSetting('readingMask', !isActive);
+        };
+
+        window.toggleTextToSpeech = function() {
+            const btn = document.getElementById('ttsBtn');
+            const isActive = btn.classList.contains('active');
+            
+            if (isActive) {
+                btn.classList.remove('active');
+                stopTextToSpeech();
+            } else {
+                btn.classList.add('active');
+                // In real implementation, this would initialize TTS
+                alert('Fitur Text-to-Speech akan segera hadir!');
+            }
+        };
+
+        function stopTextToSpeech() {
+            // In real implementation, this would stop TTS
+        }
+
+        // Font Family Functions
+        window.setFontFamily = function(family, save = true) {
+            let fontFamily = '';
+            switch(family) {
+                case 'dyslexic':
+                    fontFamily = 'OpenDyslexic, Arial, sans-serif';
+                    break;
+                case 'simple':
+                    fontFamily = 'Arial, sans-serif';
+                    break;
+                default:
+                    fontFamily = '';
+            }
+            
+            document.body.style.fontFamily = fontFamily;
+            updateButtonState('fontFamily', family);
+            if (save) saveSetting('fontFamily', family);
+        };
+
+        // Cursor Size Functions
+        window.setCursorSize = function(size, save = true) {
+            let cursorSize = '';
+            switch(size) {
+                case 'large':
+                    cursorSize = 'url("data:image/svg+xml,%3Csvg...") 16 16, pointer';
+                    break;
+                case 'xlarge':
+                    cursorSize = 'url("data:image/svg+xml,%3Csvg...") 32 32, pointer';
+                    break;
+                default:
+                    cursorSize = '';
+            }
+            
+            document.body.style.cursor = cursorSize;
+            updateButtonState('cursorSize', size);
+            if (save) saveSetting('cursorSize', size);
+        };
+
+        // Focus Highlight Functions
+        window.setFocusHighlight = function(highlight, save = true) {
+            if (highlight === 'high') {
+                document.documentElement.style.setProperty('--focus-color', '#ff0000');
+                document.documentElement.style.setProperty('--focus-width', '3px');
+            } else {
+                document.documentElement.style.setProperty('--focus-color', '');
+                document.documentElement.style.setProperty('--focus-width', '');
+            }
+            
+            updateButtonState('focusHighlight', highlight);
+            if (save) saveSetting('focusHighlight', highlight);
+        };
+
+        // Animations Functions
+        window.toggleAnimations = function(save = true) {
+            const checkbox = document.getElementById('animationsToggle');
+            if (checkbox.checked) {
+                document.documentElement.style.setProperty('--transition-normal', '0s');
+                document.documentElement.style.setProperty('--transition-slow', '0s');
+            } else {
+                document.documentElement.style.setProperty('--transition-normal', '0.3s ease');
+                document.documentElement.style.setProperty('--transition-slow', '0.5s ease');
+            }
+            
+            if (save) saveSetting('animationsDisabled', checkbox.checked);
+        };
+
+        // Helper Functions
+        function updateButtonState(prefix, value) {
+            document.querySelectorAll(`[onclick*="${prefix}"]`).forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const activeBtn = document.querySelector(`[onclick*="${prefix}('${value}')"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        function initializeAccessibilityFeatures() {
+            // Add focus styles for better accessibility
+            const style = document.createElement('style');
+            style.textContent = `
+                *:focus {
+                    outline: 2px solid var(--focus-color, #4361ee);
+                    outline-offset: 2px;
+                }
+                
+                button:focus,
+                a:focus,
+                input:focus,
+                select:focus,
+                textarea:focus {
+                    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+                }
+                
+                .skip-link {
+                    position: absolute;
+                    top: -40px;
+                    left: 0;
+                    background: #4361ee;
+                    color: white;
+                    padding: 8px;
+                    z-index: 100;
+                    transition: top 0.3s;
+                }
+                
+                .skip-link:focus {
+                    top: 0;
+                }
+                
+                @media (prefers-reduced-motion) {
+                    * {
+                        animation-duration: 0.01ms !important;
+                        animation-iteration-count: 1 !important;
+                        transition-duration: 0.01ms !important;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Tools Help Function
+        window.showToolsHelp = function() {
+            alert('Bantuan Fitur Aksesibilitas:\n\n' +
+                  '1. Text-to-Speech: Klik tombol "Bicara" untuk mendengarkan konten\n' +
+                  '2. Deskripsi Gambar: Alt-text tersedia untuk semua gambar\n' +
+                  '3. Keterangan Video: Subtitel otomatis untuk video\n' +
+                  '4. Navigasi Suara: Gunakan perintah "Halaman berikutnya", "Kembali", dll.');
+        };
+
+        // Reset All Settings
+        window.resetAllSettings = function() {
+            if (confirm('Reset semua pengaturan aksesibilitas ke default?')) {
+                localStorage.removeItem('accessibilitySettings');
+                
+                // Reset all visual settings
+                resetFontSize();
+                setLineHeight('1.5', false);
+                setColorScheme('dark', false);
+                setTextContrast('normal', false);
+                setFontFamily('default', false);
+                setCursorSize('normal', false);
+                setFocusHighlight('normal', false);
+                
+                // Reset checkboxes
+                document.getElementById('animationsToggle').checked = false;
+                toggleAnimations(false);
+                
+                // Reset button states
+                document.querySelectorAll('.control-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.control-btn').forEach(btn => {
+                    if (btn.textContent.includes('Sedang') || 
+                        btn.textContent.includes('Normal') ||
+                        btn.textContent.includes('Gelap')) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Remove reading mask
+                document.getElementById('readingMaskBtn').classList.remove('active');
+                document.body.classList.remove('reading-mask');
+                const maskLine = document.querySelector('.reading-mask-line');
+                if (maskLine) maskLine.remove();
+                
+                // Stop TTS
+                document.getElementById('ttsBtn').classList.remove('active');
+                stopTextToSpeech();
+                
+                showToast('Semua pengaturan telah direset ke default', 'success');
+            }
+        };
+
+        function showToast(message, type = 'info') {
+            if (window.Toast && typeof window.Toast.show === 'function') {
+                window.Toast.show(message, type);
+            } else {
+                alert(message);
+            }
+        }
+    </script>
+</body>
+</html>

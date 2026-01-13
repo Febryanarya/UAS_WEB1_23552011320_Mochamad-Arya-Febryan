@@ -1,76 +1,187 @@
-/* === GLOBAL DARK MODE === */
-body {
-    background-color: #111 !important;
-    color: #eee !important;
-    font-family: 'Segoe UI', sans-serif;
+/* assets/css/custom.css - Update with these */
+
+/* HERO SECTION IMPROVEMENT */
+.hero-section {
+    background: linear-gradient(135deg, 
+        rgba(10, 10, 10, 0.95) 0%,
+        rgba(20, 20, 20, 0.9) 100%
+    ), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="%231a1a1a"/></svg>');
+    background-size: cover;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
 }
 
-/* === NAVBAR === */
-.navbar {
-    background-color: #1a1a1a !important;
-    border-bottom: 1px solid #333 !important;
+.hero-section::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    top: -150px;
+    right: -150px;
+    opacity: 0.1;
 }
 
-/* === CARD GENERAL === */
-.card, .job-card, .feature-box, .detail-card, .job-preview-card {
-    background: #181818 !important;
-    border: 1px solid #2a2a2a !important;
-    border-radius: 15px !important;
-    color: #ddd !important;
+/* JOB CARD SPECIAL */
+.job-card-special {
+    background: linear-gradient(145deg, #1e1e1e, #181818);
+    border: 1px solid #2d2d2d;
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
 }
 
-.card:hover, .job-card:hover, .feature-box:hover, .job-preview-card:hover {
-    background: #1f1f1f !important;
+.job-card-special::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.job-card-special:hover::after {
+    transform: scaleX(1);
+}
+
+.job-card-special:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* SEARCH BOX ENHANCED */
+.search-enhanced {
+    background: rgba(30, 30, 30, 0.8);
+    border: 2px solid #333;
+    border-radius: var(--radius-round);
+    padding: 12px 25px;
+    transition: all 0.3s ease;
+}
+
+.search-enhanced:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.15);
+    background: rgba(30, 30, 30, 1);
+}
+
+/* STATUS INDICATORS */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 2px solid;
+}
+
+.status-dikirim {
+    background: rgba(76, 201, 240, 0.1);
+    color: var(--success);
+    border-color: var(--success);
+}
+
+.status-proses {
+    background: rgba(248, 150, 30, 0.1);
+    color: var(--warning);
+    border-color: var(--warning);
+}
+
+.status-diterima {
+    background: rgba(67, 97, 238, 0.1);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.status-ditolak {
+    background: rgba(249, 65, 68, 0.1);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+/* GLASS MORPHISM */
+.glass-card {
+    background: rgba(30, 30, 30, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+}
+
+/* HOVER EFFECTS */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
     transform: translateY(-4px);
-    transition: 0.25s;
+    box-shadow: var(--shadow-md);
 }
 
-/* === BUTTONS === */
-.btn-primary {
-    background-color: #006eff !important;
-    border: none !important;
-    border-radius: 10px !important;
+/* RESPONSIVE IMPROVEMENTS */
+@media (max-width: 768px) {
+    .container {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+    }
+    
+    .hero-section {
+        padding: 60px 0;
+    }
+    
+    .job-card-special {
+        padding: var(--space-lg);
+    }
 }
 
-.btn-primary:hover {
-    background-color: #0055cc !important;
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar {
+    width: 10px;
 }
 
-.btn-outline-light {
-    border-radius: 10px !important;
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
 }
 
-/* === INPUT DARK MODE === */
-.form-control {
-    background: #222 !important;
-    border: 1px solid #333 !important;
-    color: #eee !important;
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: var(--radius-round);
 }
 
-.form-control:focus {
-    background: #222 !important;
-    color: #fff !important;
-    border-color: #4a90e2 !important;
-    box-shadow: 0 0 5px #4a90e2 !important;
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+/* ==== Footer Dark Mode Fix ==== */
+.footer-enhanced {
+    background: linear-gradient(180deg, #0f0f0f 0%, #141414 100%);
+    border-top: 1px solid #2d2d2d;
+    color: #ccc; /* Warna teks utama lebih terang */
+    padding: 40px 0;
 }
 
-/* === FOOTER === */
-footer {
-    color: #aaa !important;
-    font-size: 14px;
-    border-top: 1px solid #222;
+.footer-enhanced h5,
+.footer-enhanced h6 {
+    color: #fff; /* Judul footer lebih kontras */
 }
 
-/* === SEARCH BOX === */
-.search-box {
-    border-radius: 15px !important;
-    background: #1b1b1b !important;
-    border: 1px solid #333 !important;
-    padding: 15px !important;
-}
-.filter-btn.active {
-    background: #0d6efd;
-    color: white;
-    border-color: #0d6efd;
+.footer-enhanced p,
+.footer-enhanced a {
+    color: #bbb !important; /* Teks & link lebih jelas */
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
+.footer-enhanced a:hover {
+    color: #8ba3ff !important; /* Warna hover biru lembut */
+}
+
+.footer-enhanced hr {
+    border-color: #333;
+}

@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ & Bantuan - JobPortal</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <style>
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .faq-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4361ee, #7209b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .faq-subtitle {
+            color: #aaa;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .faq-search {
+            background: rgba(40, 40, 40, 0.8);
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 15px 20px;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .faq-search:focus {
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .faq-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            border-radius: 25px;
+            padding: 10px 25px;
+            color: #aaa;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: rgba(67, 97, 238, 0.2);
+            border-color: #4361ee;
+            color: #8ba3ff;
+            transform: translateY(-2px);
+        }
+
+        .faq-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #4361ee;
+        }
+
+        .accordion-faq {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .accordion-item-faq {
+            background: linear-gradient(145deg, #1a1a1a, #161616);
+            border: 1px solid #2d2d2d;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item-faq:hover {
+            border-color: #4361ee;
+            transform: translateY(-2px);
+        }
+
+        .accordion-header-faq {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(40, 40, 40, 0.5);
+        }
+
+        .accordion-header-faq:hover {
+            background: rgba(40, 40, 40, 0.8);
+        }
+
+        .accordion-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin: 0;
+            flex: 1;
+        }
+
+        .accordion-icon {
+            color: #4361ee;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item-faq.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content-faq {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item-faq.active .accordion-content-faq {
+            padding: 20px 25px;
+            max-height: 1000px;
+        }
+
+        .accordion-answer {
+            color: #ccc;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .accordion-answer ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+
+        .accordion-answer li {
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(114, 9, 183, 0.05));
+            border: 1px solid rgba(67, 97, 238, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .contact-description {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .contact-method {
+            background: rgba(40, 40, 40, 0.8);
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 25px;
+            width: 250px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            transform: translateY(-5px);
+            border-color: #4361ee;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #4361ee;
+            margin: 0 auto 20px;
+        }
+
+        .contact-method h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-method p {
+            color: #aaa;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-link {
+            color: #4cc9f0;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            transition: color 0.2s ease;
+        }
+
+        .contact-link:hover {
+            color: #8ba3ff;
+            text-decoration: underline;
+        }
+
+        .quick-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .quick-link {
+            background: rgba(67, 97, 238, 0.1);
+            border: 1px solid rgba(67, 97, 238, 0.3);
+            border-radius: 10px;
+            padding: 12px 25px;
+            color: #8ba3ff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-link:hover {
+            background: rgba(67, 97, 238, 0.2);
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        .faq-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4361ee, #4cc9f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .faq-title {
+                font-size: 2.2rem;
+            }
+
+            .faq-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .category-btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-method {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .quick-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .quick-link {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-enhanced py-3">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold d-flex align-items-center" href="index.html">
+                <span style="
+                    background: linear-gradient(135deg, #4361ee, #7209b7);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    font-size: 1.5rem;
+                ">
+                    JobPortal
+                </span>
+            </a>
+
+            <div class="navbar-nav ms-auto">
+                <a href="index.html" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-home me-2"></i>Beranda
+                </a>
+                <a href="login.html" class="btn btn-primary btn-sm">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="faq-container">
+        <div class="faq-header">
+            <h1 class="faq-title">FAQ & Bantuan</h1>
+            <p class="faq-subtitle">
+                Temukan jawaban untuk pertanyaan yang sering diajukan. Jika tidak menemukan jawaban yang Anda cari, 
+                jangan ragu untuk menghubungi tim support kami.
+            </p>
+
+            <div class="search-container position-relative">
+                <input type="text" 
+                       class="faq-search" 
+                       id="faqSearch" 
+                       placeholder="Cari pertanyaan atau kata kunci...">
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div class="faq-stats">
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Pertanyaan</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Support</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Kepuasan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Categories -->
+        <div class="faq-categories">
+            <button class="category-btn active" data-category="all">Semua Kategori</button>
+            <button class="category-btn" data-category="account">Akun & Login</button>
+            <button class="category-btn" data-category="application">Lamaran Kerja</button>
+            <button class="category-btn" data-category="job">Lowongan</button>
+            <button class="category-btn" data-category="technical">Teknis</button>
+            <button class="category-btn" data-category="payment">Pembayaran</button>
+        </div>
+
+        <!-- Account & Login FAQ -->
+        <div class="faq-section" id="account-section">
+            <h2 class="section-title">
+                <i class="fas fa-user-circle"></i>
+                Akun & Login
+            </h2>
+            
+            <div class="accordion-faq">
+                <div class="accordion-item-faq active" data-category="account">
+                    <div class="accordion-header-faq">
+                        <h3 class="accordion-question">Bagaimana cara membuat akun di JobPortal?</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content-faq">
+                        <p class="accordion-answer">
+                            Untuk membuat akun di JobPortal:
+                            <br><br>
+                            1. Klik tombol "Register" di halaman utama atau halaman login
+                            <br>
+                            2. Isi formulir registrasi dengan data diri yang lengkap dan valid
+                            <br>
+                            3. Verifikasi email Anda dengan mengklik link yang dikirim ke email Anda
+                            <br>
+                            4. Lengkapi profil Anda untuk meningkatkan peluang diterima kerja
+                            <br>
+                            5. Akun Anda siap digunakan untuk melamar pekerjaan!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item-faq" data-category="account">
+                    <div class="accordion-header-faq">
+                        <h3 class="accordion-question">Saya lupa password, bagaimana cara reset?</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content-faq">
+                        <p class="accordion-answer">
+                            Jika Anda lupa password:
+                            <br><br>
+                            1. Klik "Lupa Password" di halaman login
+                            <br>
+                            2. Masukkan email yang terdaftar di akun Anda
+                            <br>
+                            3. Cek email Anda dan klik link reset password
+                            <br>
+                            4. Buat password baru yang kuat
+                            <br>
+                            5. Login dengan password baru Anda
+                            <br><br>
+                            <strong>Tips:</strong> Gunakan kombinasi huruf besar, kecil, angka, dan simbol untuk keamanan maksimal.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item-faq" data-category="account">
+                    <div class="accordion-header-faq">
+                        <h3 class="accordion-question">Bagaimana cara mengubah informasi profil?</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content-faq">
+                        <p class="accordion-answer">
+                            Untuk mengubah informasi profil:
+                            <br><br>
+                            1. Login ke akun Anda
+                            <br>
+                            2. Klik nama Anda di pojok kanan atas, pilih "Edit Profil"
+                            <br>
+                            3. Update informasi yang ingin diubah
+                            <br>
+                            4. Klik "Simpan Perubahan"
+                            <br><br>
+                            Anda dapat mengubah:
+                            <ul>
+                                <li>Foto profil</li>
+                                <li>Informasi pribadi</li>
+                                <li>Riwayat pendidikan</li>
+                                <li>Pengalaman kerja</li>
+                                <li>Keahlian dan kemampuan</li>
+                                <li>Pengaturan privasi</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Application FAQ -->
+        <div class="faq-section" id="application-section">
+            <h2 class="section-title">
+                <i class="fas fa-file-alt"></i>
+                Lamaran Kerja
+            </h2>
+            
+            <div class="accordion-faq">
+                <div class="accordion-item-faq" data-category="application">
+                    <div class="accordion-header-faq">
+                        <h3 class="accordion-question">Bagaimana cara melamar pekerjaan?</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content-faq">
+                        <p class="accordion-answer">
+                            Langkah-langkah melamar pekerjaan:
+                            <br><br>
+                            1. <strong>Cari lowongan</strong> - Gunakan fitur pencarian atau jelajahi kategori
+                            <br>
+                            2. <strong>Baca detail</strong> - Pastikan Anda memenuhi persyaratan
+                            <br>
+                            3. <strong>Klik "Lamar Sekarang"</strong> - Hanya tersedia untuk user yang sudah login
+                            <br>
+                            4. <strong>Isi formulir</strong> - Lengkapi data dan unggah dokumen yang diperlukan
+                            <br>
+                            5. <strong>Review & kirim</strong> - Periksa kembali sebelum mengirim lamaran
+                            <br>
+                            6. <strong>Lacak status</strong> - Pantau status lamaran di "Lamaran Saya"
+                            <br><br>
+                            <em>Pastikan CV dan portofolio Anda sudah diperbarui sebelum melamar!</em>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item-faq" data-category="application">
+                    <div class="accordion-header-faq">
+                        <h3 class="accordion-question">Dokumen apa saja yang perlu disiapkan?</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content-faq">
+                        <p class="accordion-answer">
+                            Dokumen yang biasanya diperlukan:
+                            <br><br>
+                            <strong>Wajib:</strong>
+                            <ul>
+                                <li><strong>CV/Resume</strong> - Format PDF, maksimal 2MB</li>
+                                <li><strong>Foto Profesional</strong> - Latar belakang netral, ukuran paspor</li>
+                                <li><strong>Surat Lamaran</strong> - Opsional tapi direkomendasikan</li>
+                            </ul>
+
+                            <strong>Opsional (sesuai kebutuhan):</strong>
+                            <ul>
+                                <li>Portofolio (untuk kreatif/designer)</li>
+                                <li>Sertifikat keahlian</li>
+                                <li>Transkrip nilai</li>
+                                <li>Surat pengalaman kerja</li>
+                                <li>KTP/Kartu Pelajar</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item-faq" data-category="application">
+                    <div class="accordion-header-faq">
+                        <h3 class="accordion-question">Berapa lama proses review lamaran?</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content-faq">
+                        <p class="accordion-answer">
+                            Waktu proses review bervariasi tergantung perusahaan:
+                            <br><br>
+                            <strong>1. Proses Awal (1-3 hari kerja):</strong>
+                            <ul>
+                                <li>Konfirmasi penerimaan lamaran</li>
+                                <li>Review administrasi oleh sistem</li>
+                            </ul>
+
+                            <strong>2. Review oleh HR (3-7 hari kerja):</strong>
+                            <ul>
+                                <li>Screening CV dan dokumen</li>
+                                <li>Penilaian kualifikasi</li>
+                            </ul>
+
+                            <strong>3. Interview (7-14 hari kerja):</strong>
+                            <ul>
+                                <li>Interview tahap 1 (HR)</li>
+                                <li>Interview tahap 2 (User/Manager)</li>
+                                <li>Technical test (jika diperlukan)</li>
+                            </ul>
+
+                            <strong>4. Finalisasi (14-21 hari kerja):</strong>
+                            <ul>
+                                <li>Penawaran kerja</li>
+                                <li>Negosiasi kontrak</li>
+                                <li>Onboarding</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical FAQ -->
+        <div class="faq-section" id="technical-section">
+            <h2 class="section-title">
+                <i class="fas fa-laptop-code"></i>
+                Teknis & Platform
+            </h2>
+            
+            <div class="accordion-faq">
+                <div class="accordion-item-faq" data-category="technical">
+                    <div class="accordion-header-faq">
+                        <h3 class="accordion-question">Browser apa yang didukung?</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content-faq">
+                        <p class="accordion-answer">
+                            JobPortal mendukung browser modern berikut:
+                            <br><br>
+                            <strong>Direkomendasikan:</strong>
+                            <ul>
+                                <li>Google Chrome (versi 80+)</li>
+                                <li>Mozilla Firefox (versi 75+)</li>
+                                <li>Microsoft Edge (versi 80+)</li>
+                                <li>Safari (versi 13+)</li>
+                            </ul>
+
+                            <strong>Tips optimalisasi:</strong>
+                            <ul>
+                                <li>Update browser ke versi terbaru</li>
+                                <li>Enable JavaScript</li>
+                                <li>Clear cache secara berkala</li>
+                                <li>Gunakan koneksi internet stabil</li>
+                                <li>Nonaktifkan ekstensi yang mengganggu</li>
+                            </ul>
+
+                            <strong>Mobile Support:</strong>
+                            <br>
+                            JobPortal sepenuhnya responsive dan dapat diakses melalui smartphone dan tablet.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item-faq" data-category="technical">
+                    <div class="accordion-header-faq">
+                        <h3 class="accordion-question">Bagaimana jika laman tidak loading?</h3>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content-faq">
+                        <p class="accordion-answer">
+                            Jika mengalami masalah loading:
+                            <br><br>
+                            <strong>Langkah troubleshooting:</strong>
+                            <ol>
+                                <li><strong>Refresh halaman</strong> - Tekan F5 atau Ctrl + R</li>
+                                <li><strong>Clear cache</strong> - Ctrl + Shift + Delete (Chrome)</li>
+                                <li><strong>Coba browser berbeda</strong></li>
+                                <li><strong>Check koneksi internet</strong></li>
+                                <li><strong>Disable ekstensi</strong> - Terutama ad blocker</li>
+                                <li><strong>Restart browser/device</strong></li>
+                            </ol>
+
+                            <strong>Jika masalah berlanjut:</strong>
+                            <ul>
+                                <li>Hubungi support@jobportal.com</li>
+                                <li>Sertakan screenshot error</li>
+                                <li>Informasi browser dan OS yang digunakan</li>
+                                <li>Deskripsi langkah sebelum error terjadi</li>
+                            </ul>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <h2 class="contact-title">Masih Butuh Bantuan?</h2>
+            <p class="contact-description">
+                Tim support kami siap membantu Anda 24/7. Pilih metode kontak yang paling nyaman untuk Anda.
+            </p>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h4>Email Support</h4>
+                    <p>Respon dalam 24 jam</p>
+                    <a href="mailto:support@jobportal.com" class="contact-link">support@jobportal.com</a>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h4>Live Chat</h4>
+                    <p>Respon real-time</p>
+                    <a href="#" class="contact-link" onclick="openLiveChat()">Buka Live Chat</a>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h4>Telepon</h4>
+                    <p>Senin - Jumat, 09:00-17:00</p>
+                    <a href="tel:+6281234567890" class="contact-link">+62 812 3456 7890</a>
+                </div>
+            </div>
+
+            <div class="quick-links">
+                <a href="privacy.html" class="quick-link">
+                    <i class="fas fa-shield-alt"></i>Kebijakan Privasi
+                </a>
+                <a href="terms.html" class="quick-link">
+                    <i class="fas fa-file-contract"></i>Syarat & Ketentuan
+                </a>
+                <a href="accessibility.html" class="quick-link">
+                    <i class="fas fa-universal-access"></i>Aksesibilitas
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-enhanced py-5">
+        <div class="container">
+            <div class="text-center">
+                <p class="text-muted mb-0">
+                    © 2024 JobPortal — 23552011320 Mochamad Arya Febryan TIF-RP 23 CNS A
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- App JS -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // FAQ Accordion
+            const accordionItems = document.querySelectorAll('.accordion-item-faq');
+            
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header-faq');
+                header.addEventListener('click', () => {
+                    // Close all other items
+                    accordionItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+
+            // FAQ Search
+            const searchInput = document.getElementById('faqSearch');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                let foundResults = false;
+
+                accordionItems.forEach(item => {
+                    const question = item.querySelector('.accordion-question').textContent.toLowerCase();
+                    const answer = item.querySelector('.accordion-answer').textContent.toLowerCase();
+                    
+                    if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        foundResults = true;
+                        
+                        // Highlight search term
+                        if (searchTerm) {
+                            highlightText(item, searchTerm);
+                        }
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // Show/hide sections based on visible items
+                document.querySelectorAll('.faq-section').forEach(section => {
+                    const visibleItems = section.querySelectorAll('.accordion-item-faq[style="block"]').length;
+                    const totalItems = section.querySelectorAll('.accordion-item-faq').length;
+                    
+                    if (visibleItems === 0 && searchTerm) {
+                        section.style.display = 'none';
+                    } else {
+                        section.style.display = 'block';
+                    }
+                });
+
+                // Show message if no results
+                if (!foundResults && searchTerm) {
+                    showNoResultsMessage(searchTerm);
+                } else {
+                    removeNoResultsMessage();
+                }
+            });
+
+            // Category Filtering
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const category = this.dataset.category;
+                    
+                    accordionItems.forEach(item => {
+                        if (category === 'all' || item.dataset.category === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+
+                    // Scroll to first visible section
+                    if (category !== 'all') {
+                        const targetSection = document.getElementById(`${category}-section`);
+                        if (targetSection) {
+                            targetSection.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+
+            // Text highlighting function
+            function highlightText(element, term) {
+                const question = element.querySelector('.accordion-question');
+                const answer = element.querySelector('.accordion-answer');
+                
+                [question, answer].forEach(el => {
+                    const html = el.innerHTML;
+                    const regex = new RegExp(`(${term})`, 'gi');
+                    const highlighted = html.replace(regex, '<span class="highlight">$1</span>');
+                    el.innerHTML = highlighted;
+                });
+            }
+
+            // Show no results message
+            function showNoResultsMessage(term) {
+                removeNoResultsMessage();
+                
+                const message = document.createElement('div');
+                message.className = 'no-results-message';
+                message.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-search fa-3x mb-3" style="color: #666;"></i>
+                        <h4 style="color: #aaa;">Tidak ditemukan hasil untuk "${term}"</h4>
+                        <p class="text-muted">Coba kata kunci lain atau hubungi support kami</p>
+                        <button class="btn btn-primary mt-3" onclick="resetSearch()">
+                            <i class="fas fa-redo me-2"></i>Reset Pencarian
+                        </button>
+                    </div>
+                `;
+                
+                const firstSection = document.querySelector('.faq-section');
+                firstSection.parentNode.insertBefore(message, firstSection);
+
+                // Add highlight style
+                const style = document.createElement('style');
+                style.textContent = `
+                    .highlight {
+                        background-color: rgba(255, 209, 102, 0.3);
+                        padding: 2px 4px;
+                        border-radius: 4px;
+                        font-weight: bold;
+                    }
+                    
+                    .no-results-message {
+                        background: linear-gradient(145deg, #1a1a1a, #161616);
+                        border: 1px solid #2d2d2d;
+                        border-radius: 15px;
+                        margin: 20px 0;
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            function removeNoResultsMessage() {
+                const existingMessage = document.querySelector('.no-results-message');
+                if (existingMessage) {
+                    existingMessage.remove();
+                }
+            }
+
+            window.resetSearch = function() {
+                searchInput.value = '';
+                searchInput.dispatchEvent(new Event('input'));
+                
+                // Reset categories
+                categoryBtns.forEach(btn => {
+                    if (btn.dataset.category === 'all') {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+                
+                // Show all items
+                accordionItems.forEach(item => {
+                    item.style.display = 'block';
+                    item.classList.remove('active');
+                });
+                
+                // Show all sections
+                document.querySelectorAll('.faq-section').forEach(section => {
+                    section.style.display = 'block';
+                });
+                
+                removeNoResultsMessage();
+            };
+
+            // Live Chat function
+            window.openLiveChat = function() {
+                alert('Fitur live chat akan segera hadir! Untuk saat ini, silakan gunakan email atau telepon support.');
+            };
+
+            // Auto-expand first item in each section
+            document.querySelectorAll('.faq-section').forEach(section => {
+                const firstItem = section.querySelector('.accordion-item-faq');
+                if (firstItem) {
+                    firstItem.classList.add('active');
+                }
+            });
+
+            // Add helpfulness buttons
+            accordionItems.forEach(item => {
+                const answer = item.querySelector('.accordion-answer');
+                const helpfulnessDiv = document.createElement('div');
+                helpfulnessDiv.className = 'helpfulness mt-3';
+                helpfulnessDiv.innerHTML = `
+                    <p class="text-muted small mb-2">Apakah jawaban ini membantu?</p>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-thumbs-up me-1"></i>Ya
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-thumbs-down me-1"></i>Tidak
+                        </button>
+                    </div>
+                `;
+                answer.appendChild(helpfulnessDiv);
+
+                // Add event listeners
+                const yesBtn = helpfulnessDiv.querySelector('.btn-outline-success');
+                const noBtn = helpfulnessDiv.querySelector('.btn-outline-danger');
+
+                yesBtn.addEventListener('click', () => {
+                    showToast('Terima kasih atas feedback Anda!', 'success');
+                    yesBtn.disabled = true;
+                    noBtn.disabled = true;
+                });
+
+                noBtn.addEventListener('click', () => {
+                    showToast('Kami akan memperbaiki jawaban ini. Terima kasih!', 'info');
+                    yesBtn.disabled = true;
+                    noBtn.disabled = true;
+                });
+            });
+
+            // Toast notification function
+            function showToast(message, type = 'info') {
+                if (window.Toast && typeof window.Toast.show === 'function') {
+                    window.Toast.show(message, type);
+                } else {
+                    alert(message);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

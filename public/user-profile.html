@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - JobPortal</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background: #0a0a0a;
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, #1a1a1a, #111);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+        }
+        
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .avatar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4361ee, #7209b7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .edit-avatar-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+        }
+        
+        .info-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #333;
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            color: #aaa;
+            font-weight: 500;
+        }
+        
+        .info-value {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .edit-btn {
+            background: #4361ee;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .edit-btn:hover {
+            background: #3a56d4;
+            color: white;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #1a1a1a, #111);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #333;
+            height: 100%;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4361ee;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .nav-back {
+            background: transparent;
+            border: 1px solid #333;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .nav-back:hover {
+            background: #1a1a1a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-container">
+    <!-- Navigation -->
+    <a href="menu.html" class="nav-back">
+        <i class="fas fa-arrow-left me-2"></i>Kembali ke Menu
+    </a>
+    
+    <!-- Profile Header -->
+    <div class="profile-header text-center">
+        <div class="avatar-container">
+            <div class="avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <button class="edit-avatar-btn">
+                <i class="fas fa-camera"></i>
+            </button>
+        </div>
+        
+        <h3 id="userName">Mochamad Arya Febryan</h3>
+        <p class="text-muted mb-3" id="userEmail">23552011320@student.utb.ac.id</p>
+        <p class="text-muted mb-4" id="userRole">Mahasiswa - Universitas Teknologi Bandung</p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a href="edit-profil.html" class="edit-btn">
+                <i class="fas fa-edit me-2"></i>Edit Profil
+            </a>
+            <a href="notifikasi.html" class="edit-btn" style="background: #7209b7;">
+                <i class="fas fa-bell me-2"></i>Notifikasi
+            </a>
+        </div>
+    </div>
+    
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3 col-6 mb-3">
+            <div class="stats-card">
+                <span class="stat-number" id="appliedJobs">0</span>
+                <span class="stat-label">Lamaran Dikirim</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 mb-3">
+            <div class="stats-card">
+                <span class="stat-number" id="savedJobs">3</span>
+                <span class="stat-label">Lowongan Disimpan</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 mb-3">
+            <div class="stats-card">
+                <span class="stat-number" id="notifications">5</span>
+                <span class="stat-label">Notifikasi</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 mb-3">
+            <div class="stats-card">
+                <span class="stat-number" id="profileComplete">75%</span>
+                <span class="stat-label">Profil Lengkap</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Personal Information -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="info-card">
+                <h5 class="mb-4"><i class="fas fa-user-circle me-2"></i>Informasi Pribadi</h5>
+                
+                <div class="info-item">
+                    <span class="info-label">Nama Lengkap</span>
+                    <span class="info-value" id="fullName">Mochamad Arya Febryan</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">NPM</span>
+                    <span class="info-value" id="npm">23552011320</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value" id="email">23552011320@student.utb.ac.id</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">No. Telepon</span>
+                    <span class="info-value" id="phone">08xxxxxxxxxx</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">Tanggal Lahir</span>
+                    <span class="info-value" id="birthDate">DD/MM/YYYY</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="info-card">
+                <h5 class="mb-4"><i class="fas fa-graduation-cap me-2"></i>Informasi Akademik</h5>
+                
+                <div class="info-item">
+                    <span class="info-label">Universitas</span>
+                    <span class="info-value" id="university">Universitas Teknologi Bandung</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">Jurusan</span>
+                    <span class="info-value" id="major">Teknik Informatika</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">Semester</span>
+                    <span class="info-value" id="semester">5</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">IPK</span>
+                    <span class="info-value" id="gpa">3.75</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">Tahun Lulus</span>
+                    <span class="info-value" id="graduationYear">2026 (Estimasi)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Skills & Experience -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="info-card">
+                <h5 class="mb-4"><i class="fas fa-code me-2"></i>Keahlian</h5>
+                <div id="skillsList">
+                    <span class="badge bg-primary me-2 mb-2">HTML/CSS</span>
+                    <span class="badge bg-primary me-2 mb-2">JavaScript</span>
+                    <span class="badge bg-primary me-2 mb-2">PHP</span>
+                    <span class="badge bg-primary me-2 mb-2">MySQL</span>
+                    <span class="badge bg-primary me-2 mb-2">Bootstrap</span>
+                    <span class="badge bg-primary me-2 mb-2">React.js</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="info-card">
+                <h5 class="mb-4"><i class="fas fa-briefcase me-2"></i>Pengalaman</h5>
+                <div id="experienceList">
+                    <div class="mb-3">
+                        <h6 class="mb-1">Web Developer Intern</h6>
+                        <p class="text-muted small mb-1">PT. Teknologi Indonesia • Jun 2024 - Aug 2024</p>
+                        <p class="small mb-0">Mengembangkan website perusahaan menggunakan PHP dan MySQL</p>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">Freelance Web Designer</h6>
+                        <p class="text-muted small mb-1">Self-Employed • Jan 2023 - Present</p>
+                        <p class="small mb-0">Membuat desain website untuk klien kecil dan menengah</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Applications -->
+    <div class="info-card">
+        <h5 class="mb-4"><i class="fas fa-file-alt me-2"></i>Lamaran Terbaru</h5>
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th>Posisi</th>
+                        <th>Perusahaan</th>
+                        <th>Tanggal</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="applicationsTable">
+                    <tr>
+                        <td>Frontend Developer</td>
+                        <td>PT Web Maju Indonesia</td>
+                        <td>15 Jan 2026</td>
+                        <td><span class="badge bg-warning">Diproses</span></td>
+                    </tr>
+                    <tr>
+                        <td>UI/UX Designer Intern</td>
+                        <td>PT Kreatif Nusantara</td>
+                        <td>10 Jan 2026</td>
+                        <td><span class="badge bg-info">Ditinjau</span></td>
+                    </tr>
+                    <tr>
+                        <td>Backend Engineer</td>
+                        <td>PT Digital Solusi</td>
+                        <td>05 Jan 2026</td>
+                        <td><span class="badge bg-success">Diterima</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Load user data from localStorage or default
+document.addEventListener('DOMContentLoaded', function() {
+    // Load from localStorage if exists
+    const savedProfile = localStorage.getItem('userProfile');
+    
+    if (savedProfile) {
+        const profile = JSON.parse(savedProfile);
+        updateProfileDisplay(profile);
+    } else {
+        // Default data
+        const defaultProfile = {
+            fullName: "Mochamad Arya Febryan",
+            npm: "23552011320",
+            email: "23552011320@student.utb.ac.id",
+            phone: "081234567890",
+            birthDate: "01/01/2000",
+            university: "Universitas Teknologi Bandung",
+            major: "Teknik Informatika",
+            semester: "5",
+            gpa: "3.75",
+            graduationYear: "2026",
+            appliedJobs: 3,
+            savedJobs: 5,
+            notifications: 2,
+            profileComplete: 75
+        };
+        
+        updateProfileDisplay(defaultProfile);
+        localStorage.setItem('userProfile', JSON.stringify(defaultProfile));
+    }
+    
+    // Simulate notification count
+    document.getElementById('notifications').textContent = Math.floor(Math.random() * 10);
+});
+
+function updateProfileDisplay(profile) {
+    // Update all profile fields
+    document.getElementById('userName').textContent = profile.fullName;
+    document.getElementById('userEmail').textContent = profile.email;
+    document.getElementById('fullName').textContent = profile.fullName;
+    document.getElementById('npm').textContent = profile.npm;
+    document.getElementById('email').textContent = profile.email;
+    document.getElementById('phone').textContent = profile.phone;
+    document.getElementById('birthDate').textContent = profile.birthDate;
+    document.getElementById('university').textContent = profile.university;
+    document.getElementById('major').textContent = profile.major;
+    document.getElementById('semester').textContent = profile.semester;
+    document.getElementById('gpa').textContent = profile.gpa;
+    document.getElementById('graduationYear').textContent = profile.graduationYear;
+    document.getElementById('appliedJobs').textContent = profile.appliedJobs || 0;
+    document.getElementById('savedJobs').textContent = profile.savedJobs || 0;
+    document.getElementById('profileComplete').textContent = (profile.profileComplete || 50) + "%";
+}
+</script>
+
+</body>
+</html>

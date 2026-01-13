@@ -2,218 +2,958 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <title>Apply Job - JobPortal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamar Pekerjaan - JobPortal</title>
 
-    <!-- Bootstrap -->
-    <link rel="stylesheet" 
-          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
-
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/global.css">
     <link rel="stylesheet" href="assets/css/custom.css">
+    
+    <!-- AUTH JS - WAJIB -->
+    <script src="assets/js/auth.js"></script>
 
     <style>
-        body {
-            background: #0f0f0f;
-            color: #eee;
-            font-family: 'Segoe UI', sans-serif;
+        .apply-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #141414 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
         }
-
+        
+        .apply-container::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(67, 97, 238, 0.1) 0%, transparent 70%);
+            top: -150px;
+            right: -150px;
+        }
+        
         .apply-card {
-            background: #181818;
-            padding: 35px;
-            border-radius: 15px;
-            border: 1px solid #2a2a2a;
-            max-width: 680px;
-            margin: auto;
-            margin-top: 60px;
-            box-shadow: 0px 0px 30px rgba(0,0,0,0.35);
+            background: rgba(30, 30, 30, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(67, 97, 238, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 700px;
+            z-index: 1;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
         }
-
-        .apply-card h3 {
+        
+        .apply-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .apply-header::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #4361ee, #7209b7);
+            border-radius: 2px;
+        }
+        
+        .apply-title {
+            font-size: 2.2rem;
             font-weight: 700;
+            background: linear-gradient(135deg, #4361ee, #7209b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .apply-subtitle {
+            color: #aaa;
+            font-size: 1rem;
+        }
+        
+        .job-preview {
+            background: rgba(40, 40, 40, 0.5);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .job-preview-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .job-preview-company {
+            color: #4cc9f0;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .job-preview-location {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #4361ee;
+        }
+        
+        .form-group-enhanced {
             margin-bottom: 20px;
         }
-
-        .btn-submit, .btn-back {
+        
+        .form-label {
+            color: #ddd;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .required::after {
+            content: ' *';
+            color: #f94144;
+        }
+        
+        .form-control-enhanced {
+            background: rgba(40, 40, 40, 0.8);
+            border: 2px solid #333;
+            border-radius: 10px;
+            color: white;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
             width: 100%;
-            padding: 12px;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 1.05rem;
         }
-
-        .btn-back {
-            background: #444;
-            color: #eee;
-            margin-top: 15px;
+        
+        .form-control-enhanced:focus {
+            background: rgba(40, 40, 40, 1);
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+            color: white;
+            outline: none;
         }
-
-        .btn-back:hover {
-            background: #555;
+        
+        .file-upload {
+            position: relative;
+            overflow: hidden;
         }
-
-        .success-box {
-            display: none;
-            background: #0e411a;
-            color: #9cffb0;
-            border: 1px solid #1a602b;
+        
+        .file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             padding: 15px;
+            background: rgba(67, 97, 238, 0.1);
+            border: 2px dashed rgba(67, 97, 238, 0.3);
             border-radius: 10px;
+            color: #8ba3ff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-label:hover {
+            background: rgba(67, 97, 238, 0.2);
+            border-color: rgba(67, 97, 238, 0.5);
+        }
+        
+        .file-name {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #4cc9f0;
+        }
+        
+        .textarea-enhanced {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-submit {
+            flex: 1;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-back {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #444;
+            border-radius: 12px;
+            padding: 14px;
+            color: #aaa;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #666;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #333;
+            z-index: 0;
+        }
+        
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active {
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.2);
+        }
+        
+        .step.completed {
+            background: #4cc9f0;
+            color: white;
+        }
+        
+        .error-message {
+            color: #f94144;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            display: none;
+            background: rgba(6, 214, 160, 0.1);
+            border: 1px solid rgba(6, 214, 160, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
             margin-top: 20px;
         }
-
-        /* Toast Notification */
-        #toastBox {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #0e411a;
-            color: #b8ffcb;
-            padding: 15px 20px;
-            border-radius: 10px;
-            border: 1px solid #1f6d3b;
-            display: none;
+        
+        .success-icon {
+            font-size: 3rem;
+            color: #06d6a0;
+            margin-bottom: 15px;
+        }
+        
+        .countdown {
+            color: #4cc9f0;
             font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 576px) {
+            .apply-card {
+                padding: 30px 20px;
+            }
+            
+            .apply-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 
 <body>
+    <!-- CEK LOGIN - WAJIB ADA -->
+    <script>
+        if (!authManager.checkPageAccess()) {
+            // Redirect otomatis ke login
+        }
+    </script>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark" style="background:#1a1a1a;">
-    <a class="navbar-brand font-weight-bold" href="profil.html">JobPortal</a>
-</nav>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-enhanced py-3">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold d-flex align-items-center" href="index.html">
+                <span style="
+                    background: linear-gradient(135deg, #4361ee, #7209b7);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    font-size: 1.5rem;
+                ">
+                    JobPortal
+                </span>
+            </a>
 
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-<div class="apply-card">
-    <h3>Form Lamaran Kerja</h3>
-    <p class="text-muted">Isi data di bawah ini untuk melamar pekerjaan.</p>
-
-    <form id="applyForm">
-
-        <!-- Posisi yang Dilamar -->
-        <div class="form-group">
-            <label>Posisi yang Dilamar</label>
-            <input type="text" id="jobPosition" class="form-control" readonly>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Beranda</a>
+                    </li>
+                    
+                    <!-- Menu untuk user yang sudah login -->
+                    <div id="userMenu" style="display: none;">
+                        <li class="nav-item">
+                            <a class="nav-link" href="menu.html">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="lamaran-saya.html">Lamaran Saya</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="notifikasi.html">Notifikasi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="user-profile.html">Profil</a>
+                        </li>
+                    </div>
+                    
+                    <!-- Menu untuk semua user -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">Tentang</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faq.html">FAQ</a>
+                    </li>
+                    
+                    <!-- Login/Logout Button -->
+                    <li class="nav-item ms-2">
+                        <a id="authButton" href="login.html" class="btn btn-primary btn-sm">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                    </li>
+                    
+                    <!-- Register Button -->
+                    <li class="nav-item ms-2" id="registerButton">
+                        <a href="register.html" class="btn btn-outline-light btn-sm">
+                            <i class="fas fa-user-plus me-1"></i>Register
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
+    </nav>
 
-        <div class="form-group">
-            <label>Nama Lengkap</label>
-            <input type="text" id="namaApply" class="form-control" placeholder="Masukkan nama lengkap">
+    <!-- Apply Container -->
+    <div class="apply-container">
+        <div class="apply-card">
+            <div class="apply-header">
+                <h1 class="apply-title">Lamar Pekerjaan</h1>
+                <p class="apply-subtitle">Isi formulir di bawah ini untuk mengirim lamaran</p>
+            </div>
+            
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active">1</div>
+                <div class="step">2</div>
+                <div class="step">3</div>
+            </div>
+            
+            <!-- Job Preview -->
+            <div class="job-preview" id="jobPreview">
+                <h3 class="job-preview-title" id="previewTitle">Frontend Developer</h3>
+                <p class="job-preview-company" id="previewCompany">PT Web Maju Indonesia</p>
+                <p class="job-preview-location" id="previewLocation">Jakarta · Full-time</p>
+            </div>
+            
+            <!-- Application Form -->
+            <form id="applyForm">
+                <!-- Step 1: Personal Information -->
+                <div class="form-section" id="step1">
+                    <h3 class="section-title">
+                        <i class="fas fa-user-circle"></i>
+                        Informasi Pribadi
+                    </h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group-enhanced">
+                                <label class="form-label required">Nama Lengkap</label>
+                                <input type="text" 
+                                       class="form-control-enhanced" 
+                                       id="namaApply" 
+                                       placeholder="Masukkan nama lengkap"
+                                       required>
+                                <div class="error-message" id="namaError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group-enhanced">
+                                <label class="form-label required">Email</label>
+                                <input type="email" 
+                                       class="form-control-enhanced" 
+                                       id="emailApply" 
+                                       placeholder="Masukkan email aktif"
+                                       required>
+                                <div class="error-message" id="emailError"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group-enhanced">
+                                <label class="form-label required">Nomor Telepon</label>
+                                <input type="tel" 
+                                       class="form-control-enhanced" 
+                                       id="hpApply" 
+                                       placeholder="Masukkan nomor telepon"
+                                       required>
+                                <div class="error-message" id="hpError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group-enhanced">
+                                <label class="form-label required">Domisili</label>
+                                <input type="text" 
+                                       class="form-control-enhanced" 
+                                       id="domisiliApply" 
+                                       placeholder="Kota tempat tinggal"
+                                       required>
+                                <div class="error-message" id="domisiliError"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Documents & Experience -->
+                <div class="form-section" id="step2" style="display: none;">
+                    <h3 class="section-title">
+                        <i class="fas fa-file-alt"></i>
+                        Dokumen & Pengalaman
+                    </h3>
+                    
+                    <div class="form-group-enhanced">
+                        <label class="form-label required">Unggah CV (PDF)</label>
+                        <div class="file-upload">
+                            <input type="file" 
+                                   class="file-input" 
+                                   id="cvApply" 
+                                   accept="application/pdf"
+                                   required>
+                            <label class="file-label" for="cvApply">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Pilih file CV (maks. 5MB)</span>
+                            </label>
+                        </div>
+                        <div class="file-name" id="cvFileName"></div>
+                        <div class="error-message" id="cvError"></div>
+                    </div>
+                    
+                    <div class="form-group-enhanced">
+                        <label class="form-label">Unggah Portofolio (Opsional)</label>
+                        <div class="file-upload">
+                            <input type="file" 
+                                   class="file-input" 
+                                   id="portfolioApply" 
+                                   accept=".pdf,.zip">
+                            <label class="file-label" for="portfolioApply">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Pilih file portofolio</span>
+                            </label>
+                        </div>
+                        <div class="file-name" id="portfolioFileName"></div>
+                    </div>
+                    
+                    <div class="form-group-enhanced">
+                        <label class="form-label required">Pendidikan Terakhir</label>
+                        <select class="form-control-enhanced" id="educationApply" required>
+                            <option value="">Pilih pendidikan terakhir</option>
+                            <option value="sma">SMA/SMK</option>
+                            <option value="d1">D1</option>
+                            <option value="d2">D2</option>
+                            <option value="d3">D3</option>
+                            <option value="s1">S1</option>
+                            <option value="s2">S2</option>
+                            <option value="s3">S3</option>
+                        </select>
+                        <div class="error-message" id="educationError"></div>
+                    </div>
+                    
+                    <div class="form-group-enhanced">
+                        <label class="form-label required">Pengalaman Kerja</label>
+                        <select class="form-control-enhanced" id="experienceApply" required>
+                            <option value="">Pilih pengalaman kerja</option>
+                            <option value="fresh">Fresh Graduate</option>
+                            <option value="1-2">1-2 Tahun</option>
+                            <option value="3-5">3-5 Tahun</option>
+                            <option value="5+">Lebih dari 5 Tahun</option>
+                        </select>
+                        <div class="error-message" id="experienceError"></div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Motivation & Final -->
+                <div class="form-section" id="step3" style="display: none;">
+                    <h3 class="section-title">
+                        <i class="fas fa-pencil-alt"></i>
+                        Motivasi & Penutup
+                    </h3>
+                    
+                    <div class="form-group-enhanced">
+                        <label class="form-label required">Alasan Melamar</label>
+                        <textarea class="form-control-enhanced textarea-enhanced" 
+                                  id="alasanApply" 
+                                  placeholder="Jelaskan mengapa Anda tertarik dengan posisi ini dan perusahaan kami..."
+                                  rows="4"
+                                  required></textarea>
+                        <div class="error-message" id="alasanError"></div>
+                        <div class="text-muted small mt-2">Minimal 100 karakter</div>
+                    </div>
+                    
+                    <div class="form-group-enhanced">
+                        <label class="form-label">Informasi Tambahan (Opsional)</label>
+                        <textarea class="form-control-enhanced textarea-enhanced" 
+                                  id="infoTambahan" 
+                                  placeholder="Informasi lain yang ingin Anda sampaikan..."
+                                  rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="termsApply" required>
+                        <label class="form-check-label text-muted" for="termsApply">
+                            Saya menyatakan bahwa informasi yang saya berikan adalah benar. 
+                            Saya memahami bahwa informasi palsu dapat mengakibatkan pembatalan lamaran.
+                        </label>
+                        <div class="error-message" id="termsError"></div>
+                    </div>
+                </div>
+                
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h4>Lamaran Berhasil Dikirim!</h4>
+                    <p class="text-muted mb-0">
+                        Terima kasih telah mengirim lamaran. Tim kami akan meninjau lamaran Anda 
+                        dan menghubungi Anda dalam 3-5 hari kerja.
+                    </p>
+                    <div class="countdown" id="countdown">Mengarahkan ke halaman lamaran dalam 3 detik...</div>
+                </div>
+                
+                <!-- Form Actions -->
+                <div class="form-actions" id="formActions">
+                    <a href="#" class="btn btn-back" id="backBtn">
+                        <i class="fas fa-arrow-left me-2"></i>Kembali
+                    </a>
+                    <button type="button" class="btn btn-submit" id="nextBtn">
+                        Selanjutnya <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                    <button type="submit" class="btn btn-submit" id="submitBtn" style="display: none;">
+                        <i class="fas fa-paper-plane me-2"></i>Kirim Lamaran
+                    </button>
+                </div>
+            </form>
         </div>
+    </div>
 
-        <div class="form-group">
-            <label>Email</label>
-            <input type="email" id="emailApply" class="form-control" placeholder="Masukkan email aktif">
-        </div>
+    <!-- Footer -->
+    <footer class="text-center p-3 footer-enhanced position-fixed bottom-0 w-100">
+        <p class="mb-0">© 2026 JobPortal — 23552011320 Mochamad Arya Febryan TIF-RP 23 CNS A</p>
+    </footer>
 
-        <div class="form-group">
-            <label>No. HP</label>
-            <input type="number" id="hpApply" class="form-control" placeholder="Masukkan nomor HP">
-        </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- App JS -->
+    <script src="assets/js/app.js"></script>
 
-        <div class="form-group">
-            <label>Unggah CV (PDF)</label>
-            <input type="file" id="cvApply" class="form-control" accept="application/pdf">
-        </div>
-
-        <div class="form-group">
-            <label>Alasan Melamar</label>
-            <textarea id="alasanApply" class="form-control" rows="4" 
-                      placeholder="Tuliskan alasan Anda melamar di posisi ini"></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-submit">Kirim Lamaran</button>
-
-        <!-- Tombol Kembali -->
-        <a id="btnBack" href="profil.html" class="btn btn-back">← Kembali</a>
-
-        <div id="successMsg" class="success-box">
-            ✔ Lamaran berhasil dikirim! Anda akan diarahkan ke halaman Lamaran Saya.
-        </div>
-    </form>
-</div>
-
-
-<!-- Toast Notification -->
-<div id="toastBox">✔ Lamaran Berhasil Dikirim</div>
-
-<footer class="text-center p-3 mt-5">
-    © Copyright by 23552011320 Mochamad Arya Febryan TIF-RP 23 CNS A
-</footer>
-
-
-<script>
-// ======================================================
-// AUTO ISI POSISI dari URL: apply.html?posisi=Frontend Developer
-// ======================================================
-const urlParams = new URLSearchParams(window.location.search);
-const posisi = urlParams.get("posisi");
-const idDetail = urlParams.get("id");
-
-if (posisi) {
-    document.getElementById("jobPosition").value = posisi;
-}
-
-
-// ======================================================
-// TOMBOL KEMBALI
-// ======================================================
-let btnBack = document.getElementById("btnBack");
-
-// Jika apply.html dipanggil dari detail.html?id=XX
-if (idDetail) {
-    btnBack.href = `detail.html?id=${idDetail}`;
-} 
-// Jika apply.html hanya punya posisi → balik ke profil
-else if (posisi) {
-    btnBack.href = "profil.html";
-}
-
-
-// ======================================================
-// VALIDASI & SIMPAN RIWAYAT LAMARAN
-// ======================================================
-document.getElementById("applyForm").addEventListener("submit", function(e){
-    e.preventDefault();
-
-    let nama = document.getElementById("namaApply").value.trim();
-    let email = document.getElementById("emailApply").value.trim();
-    let hp = document.getElementById("hpApply").value.trim();
-    let cv = document.getElementById("cvApply").value;
-    let alasan = document.getElementById("alasanApply").value.trim();
-
-    if(nama === "" || email === "" || hp === "" || cv === "" || alasan === ""){
-        alert("Semua data wajib diisi!");
-        return;
-    }
-
-    document.getElementById("successMsg").style.display = "block";
-
-    let toast = document.getElementById("toastBox");
-    toast.style.display = "block";
-    setTimeout(() => { toast.style.display = "none"; }, 2500);
-
-    let lamaranBaru = {
-        posisi: posisi,
-        nama: nama,
-        email: email,
-        hp: hp,
-        tanggal: new Date().toLocaleString("id-ID"),
-        status: "Dikirim"
-    };
-
-    let riwayat = JSON.parse(localStorage.getItem("lamaranSaya")) || [];
-    riwayat.push(lamaranBaru);
-    localStorage.setItem("lamaranSaya", JSON.stringify(riwayat));
-
-    document.getElementById("applyForm").reset();
-
-    setTimeout(() => {
-        window.location.href = "lamaran-saya.html";
-    }, 2000);
-});
-</script>
-
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update navbar berdasarkan login status
+            updateNavbar();
+            
+            // Get URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const posisi = urlParams.get('posisi');
+            const idDetail = urlParams.get('id');
+            
+            // Update job preview
+            if (posisi) {
+                document.getElementById('previewTitle').textContent = decodeURIComponent(posisi);
+            }
+            
+            // Back button logic
+            const backBtn = document.getElementById('backBtn');
+            if (idDetail) {
+                backBtn.href = `detail.html?id=${idDetail}`;
+            } else {
+                backBtn.href = 'index.html';
+            }
+            
+            // Multi-step form logic
+            let currentStep = 1;
+            const totalSteps = 3;
+            const steps = document.querySelectorAll('.step');
+            const sections = document.querySelectorAll('.form-section');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const formActions = document.getElementById('formActions');
+            
+            function updateSteps() {
+                // Update step indicators
+                steps.forEach((step, index) => {
+                    step.classList.remove('active', 'completed');
+                    if (index + 1 < currentStep) {
+                        step.classList.add('completed');
+                    } else if (index + 1 === currentStep) {
+                        step.classList.add('active');
+                    }
+                });
+                
+                // Show/hide sections
+                sections.forEach((section, index) => {
+                    section.style.display = index + 1 === currentStep ? 'block' : 'none';
+                });
+                
+                // Update buttons
+                if (currentStep < totalSteps) {
+                    nextBtn.style.display = 'block';
+                    submitBtn.style.display = 'none';
+                } else {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'block';
+                }
+            }
+            
+            function validateStep(step) {
+                let isValid = true;
+                
+                switch(step) {
+                    case 1:
+                        const nama = document.getElementById('namaApply');
+                        const email = document.getElementById('emailApply');
+                        const hp = document.getElementById('hpApply');
+                        const domisili = document.getElementById('domisiliApply');
+                        
+                        if (!nama.value.trim()) {
+                            showError('namaError', 'Nama wajib diisi');
+                            isValid = false;
+                        } else {
+                            hideError('namaError');
+                        }
+                        
+                        if (!email.value.trim() || !isValidEmail(email.value)) {
+                            showError('emailError', 'Email tidak valid');
+                            isValid = false;
+                        } else {
+                            hideError('emailError');
+                        }
+                        
+                        if (!hp.value.trim() || !isValidPhone(hp.value)) {
+                            showError('hpError', 'Nomor telepon tidak valid');
+                            isValid = false;
+                        } else {
+                            hideError('hpError');
+                        }
+                        
+                        if (!domisili.value.trim()) {
+                            showError('domisiliError', 'Domisili wajib diisi');
+                            isValid = false;
+                        } else {
+                            hideError('domisiliError');
+                        }
+                        break;
+                        
+                    case 2:
+                        const cv = document.getElementById('cvApply');
+                        const education = document.getElementById('educationApply');
+                        const experience = document.getElementById('experienceApply');
+                        
+                        if (!cv.files.length) {
+                            showError('cvError', 'CV wajib diunggah');
+                            isValid = false;
+                        } else if (cv.files[0].size > 5 * 1024 * 1024) {
+                            showError('cvError', 'Ukuran file maksimal 5MB');
+                            isValid = false;
+                        } else if (cv.files[0].type !== 'application/pdf') {
+                            showError('cvError', 'File harus berupa PDF');
+                            isValid = false;
+                        } else {
+                            hideError('cvError');
+                        }
+                        
+                        if (!education.value) {
+                            showError('educationError', 'Pilih pendidikan terakhir');
+                            isValid = false;
+                        } else {
+                            hideError('educationError');
+                        }
+                        
+                        if (!experience.value) {
+                            showError('experienceError', 'Pilih pengalaman kerja');
+                            isValid = false;
+                        } else {
+                            hideError('experienceError');
+                        }
+                        break;
+                        
+                    case 3:
+                        const alasan = document.getElementById('alasanApply');
+                        const terms = document.getElementById('termsApply');
+                        
+                        if (!alasan.value.trim() || alasan.value.length < 100) {
+                            showError('alasanError', 'Alasan melamar minimal 100 karakter');
+                            isValid = false;
+                        } else {
+                            hideError('alasanError');
+                        }
+                        
+                        if (!terms.checked) {
+                            showError('termsError', 'Anda harus menyetujui pernyataan');
+                            isValid = false;
+                        } else {
+                            hideError('termsError');
+                        }
+                        break;
+                }
+                
+                return isValid;
+            }
+            
+            function showError(elementId, message) {
+                const element = document.getElementById(elementId);
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+            
+            function hideError(elementId) {
+                document.getElementById(elementId).style.display = 'none';
+            }
+            
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            function isValidPhone(phone) {
+                const re = /^[0-9]{10,13}$/;
+                return re.test(phone);
+            }
+            
+            // File upload handlers
+            document.getElementById('cvApply').addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    document.getElementById('cvFileName').textContent = this.files[0].name;
+                } else {
+                    document.getElementById('cvFileName').textContent = '';
+                }
+            });
+            
+            document.getElementById('portfolioApply').addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    document.getElementById('portfolioFileName').textContent = this.files[0].name;
+                } else {
+                    document.getElementById('portfolioFileName').textContent = '';
+                }
+            });
+            
+            // Next button click
+            nextBtn.addEventListener('click', function() {
+                if (validateStep(currentStep)) {
+                    currentStep++;
+                    updateSteps();
+                }
+            });
+            
+            // Back button click
+            document.getElementById('backBtn').addEventListener('click', function(e) {
+                if (currentStep > 1) {
+                    e.preventDefault();
+                    currentStep--;
+                    updateSteps();
+                }
+            });
+            
+            // Form submission
+            document.getElementById('applyForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!validateStep(3)) return;
+                
+                // Show loading
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Mengirim...';
+                submitBtn.disabled = true;
+                
+                // Get form data
+                const userData = authManager.getUserData();
+                const lamaranBaru = {
+                    id: Date.now(),
+                    posisi: document.getElementById('previewTitle').textContent,
+                    nama: document.getElementById('namaApply').value.trim(),
+                    email: document.getElementById('emailApply').value.trim(),
+                    hp: document.getElementById('hpApply').value.trim(),
+                    domisili: document.getElementById('domisiliApply').value.trim(),
+                    pendidikan: document.getElementById('educationApply').value,
+                    pengalaman: document.getElementById('experienceApply').value,
+                    alasan: document.getElementById('alasanApply').value.trim(),
+                    tanggal: new Date().toLocaleString('id-ID'),
+                    status: 'Dikirim',
+                    userId: userData ? userData.id : null
+                };
+                
+                // Save to localStorage
+                let riwayat = JSON.parse(localStorage.getItem('lamaranSaya')) || [];
+                riwayat.push(lamaranBaru);
+                localStorage.setItem('lamaranSaya', JSON.stringify(riwayat));
+                
+                // Save user-specific lamaran
+                if (userData) {
+                    const userLamaranKey = `lamaran_${userData.id || userData.npm}`;
+                    let userLamaran = JSON.parse(localStorage.getItem(userLamaranKey)) || [];
+                    userLamaran.push(lamaranBaru);
+                    localStorage.setItem(userLamaranKey, JSON.stringify(userLamaran));
+                }
+                
+                // Show success message
+                setTimeout(() => {
+                    document.getElementById('formActions').style.display = 'none';
+                    document.getElementById('step3').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // Countdown redirect
+                    let countdown = 3;
+                    const countdownElement = document.getElementById('countdown');
+                    const countdownInterval = setInterval(() => {
+                        countdownElement.textContent = `Mengarahkan ke halaman lamaran dalam ${countdown} detik...`;
+                        countdown--;
+                        
+                        if (countdown < 0) {
+                            clearInterval(countdownInterval);
+                            window.location.href = 'lamaran-saya.html';
+                        }
+                    }, 1000);
+                }, 1000);
+            });
+            
+            // Initialize
+            updateSteps();
+            
+            // Auto-fill user data if logged in
+            const userData = authManager.getUserData();
+            if (userData) {
+                document.getElementById('namaApply').value = userData.name || '';
+                document.getElementById('emailApply').value = userData.email || '';
+            }
+        });
+        
+        function updateNavbar() {
+            const isLoggedIn = authManager.isLoggedIn();
+            const userData = authManager.getUserData();
+            
+            // Update auth button
+            const authButton = document.getElementById('authButton');
+            if (authButton) {
+                if (isLoggedIn) {
+                    authButton.innerHTML = '<i class="fas fa-sign-out-alt me-1"></i> Logout';
+                    authButton.href = '#';
+                    authButton.onclick = (e) => {
+                        e.preventDefault();
+                        authManager.logout();
+                    };
+                } else {
+                    authButton.innerHTML = '<i class="fas fa-sign-in-alt me-1"></i> Login';
+                    authButton.href = 'login.html';
+                    authButton.onclick = null;
+                }
+            }
+            
+            // Update register button
+            const registerButton = document.getElementById('registerButton');
+            if (registerButton) {
+                registerButton.style.display = isLoggedIn ? 'none' : 'block';
+            }
+            
+            // Update user menu
+            const userMenu = document.getElementById('userMenu');
+            if (userMenu) {
+                userMenu.style.display = isLoggedIn ? 'flex' : 'none';
+            }
+        }
+    </script>
 </body>
 </html>
